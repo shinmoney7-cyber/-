@@ -37,7 +37,7 @@ body { background: var(--bg); color: var(--fg); font-family: var(--body); font-s
 .seg button { border: 0; background: transparent; color: var(--fg); border-radius: 9px; padding: 8px 4px; font: 500 13px var(--body); cursor: pointer; }
 .seg button b { font-family: var(--display); font-weight: 400; font-size: 16px; color: var(--accent); margin-right: 4px; }
 .seg button[aria-pressed="true"] { background: var(--accent-soft); }
-.lenrow { display: grid; grid-template-columns: repeat(6, 1fr); gap: 4px; }
+.lenrow { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; }
 .lenrow button { border: 1px solid var(--line); background: var(--panel); color: var(--fg); border-radius: 999px; padding: 5px 2px; font: 500 12px var(--body); cursor: pointer; white-space: nowrap; }
 .lenrow button[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--bg); }
 button:focus-visible, textarea:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
@@ -404,7 +404,7 @@ function wrap(ctx, text, maxW) {
 function drawScene(ctx, v, idx, opts = {}) {
   const s = VERSIONS[v].scenes[idx];
   ctx.save(); ctx.clearRect(0, 0, W, H);
-  const photo = PHOTOS[v + "-" + idx];
+  const photo = PHOTOS[typeof sceneKey === "function" ? sceneKey(v, idx) : v + "-" + idx];
   if (photo) {
     ctx.fillStyle = "#ffffff"; ctx.fillRect(0, 0, W, H); // 배경이 투명한 사진 대비
     const r = Math.max(W / photo.naturalWidth, H / photo.naturalHeight), pw = photo.naturalWidth * r, ph = photo.naturalHeight * r;
@@ -511,7 +511,7 @@ function boardCanvas(v) {
 
 /* ---------- 영상 길이 (15·30·45·60·65초) ---------- */
 // 장면 길이 비율을 지키며 전체를 L초로 맞춘다 (장면마다 최소 1초)
-const LEN_OPTS = [15, 30, 45, 60, 65];
+const LEN_OPTS = [5, 10, 15, 30, 45, 60, 65];
 const secOf = x => { const [m, s] = x.split(":").map(Number); return m * 60 + s; };
 const clock = s => Math.floor(s / 60) + ":" + String(s % 60).padStart(2, "0");
 function retimeScenes(scenes, L, base) {
@@ -520,18 +520,29 @@ function retimeScenes(scenes, L, base) {
   let diff = L - out.reduce((a, b) => a + b, 0);
   const order = raw.map((r, i) => [r - Math.floor(r), i]).sort((a, b) => b[0] - a[0]).map(x => x[1]);
   for (let k = 0; diff > 0; k++) { out[order[k % order.length]]++; diff--; }
-  while (diff < 0) { out[out.indexOf(Math.max(...out))]--; diff++; }
+  while (diff < 0 && Math.max(...out) > 1) { out[out.indexOf(Math.max(...out))]--; diff++; }
   let t = 0; scenes.forEach((s, i) => { s.t = clock(t) + "–" + clock(t + out[i]); t += out[i]; });
 }
 const LEN_SET = {}; // 버전 → 고른 길이(초). 없으면 원래 길이
+// 짧은 길이(5·10초 등)는 장면을 다 넣을 수 없어 핵심만 남긴다: 첫 장면(후킹) + 가운데에서 고르게 + 마지막(링크)
+function pickScenes(all, L) {
+  const n = Math.max(3, Math.floor(L / 1.3));
+  if (all.length <= n) return all.slice();
+  const mid = all.slice(1, -1), m = n - 2, keep = [];
+  for (let j = 0; j < m; j++) keep.push(mid[Math.min(mid.length - 1, Math.floor((j + 0.5) * mid.length / m))]);
+  return [all[0], ...keep, all[all.length - 1]];
+}
 function setLength(v, L) {
   const V = VERSIONS[v]; if (!V) return;
-  if (!V._t0) { V._t0 = V.scenes.map(s => s.t); V._cam0 = V.scenes.map(s => s.cam); }
-  if (L) { LEN_SET[v] = L; retimeScenes(V.scenes, L, V._t0); } else { delete LEN_SET[v]; V.scenes.forEach((s, i) => { s.t = V._t0[i]; }); }
-  V.scenes.forEach((s, i) => { const [a, b] = s.t.split("–").map(secOf), d = b - a; s.cam = V._cam0[i] + (d >= 5 ? ` · 이 장면은 ${d}초 — 같은 구도는 4초를 넘기지 말고 앵글 ${Math.ceil(d / 3)}개로 나눠 찍기` : ""); });
+  if (!V._all) { V._all = V.scenes.slice(); V._all.forEach((s, i) => { s._i = i; s._t0 = s.t; s._cam0 = s.cam; }); }
+  V.scenes = L ? pickScenes(V._all, L) : V._all.slice();
+  if (L) { LEN_SET[v] = L; retimeScenes(V.scenes, L, V.scenes.map(s => s._t0)); } else { delete LEN_SET[v]; V.scenes.forEach(s => { s.t = s._t0; }); }
+  V.scenes.forEach(s => { const [a, b] = s.t.split("–").map(secOf), d = b - a; s.cam = s._cam0 + (d >= 5 ? ` · 이 장면은 ${d}초 — 같은 구도는 4초를 넘기지 말고 앵글 ${Math.ceil(d / 3)}개로 나눠 찍기` : ""); });
 }
+// 장면 사진·모델 선택은 원래 장면 번호로 묶어 둔다 (길이를 줄여 장면이 빠져도 그대로)
+const sceneKey = (v, idx) => { const s = VERSIONS[v].scenes[idx]; return v + "-" + (s && s._i != null ? s._i : idx); };
 const versionSec = v => secOf(VERSIONS[v].scenes[VERSIONS[v].scenes.length - 1].t.split("–")[1]);
-const baseSec = v => { const V = VERSIONS[v]; return secOf((V._t0 || V.scenes.map(s => s.t))[V.scenes.length - 1].split("–")[1]); };
+const baseSec = v => { const V = VERSIONS[v], a = V._all || V.scenes, s = a[a.length - 1]; return secOf((s._t0 || s.t).split("–")[1]); };
 
 
 
@@ -555,7 +566,7 @@ try {
   if (saved && saved.choice && saved.defs) for (const k in saved.choice) if ((saved.choice[k] === null || typeof saved.choice[k] === "string") && saved.choice[k] !== (saved.defs[k] ?? null)) choice[k] = saved.choice[k];
 } catch (e) {}
 function save() {
-  try { const subs = {}; for (const k in VERSIONS) subs[k] = VERSIONS[k].scenes.map(s => s.sub); localStorage.setItem("bs-mobile", JSON.stringify({ v: ui.v, subs, choice, defs: SCENE_DEFAULT, style: SUB_STYLE, bgm: BGM_SET, voice: VOICE_SET, product: PROD_SET })); } catch (e) {}
+  try { const subs = {}; for (const k in VERSIONS) subs[k] = (VERSIONS[k]._all || VERSIONS[k].scenes).map(s => s.sub); localStorage.setItem("bs-mobile", JSON.stringify({ v: ui.v, subs, choice, defs: SCENE_DEFAULT, style: SUB_STYLE, bgm: BGM_SET, voice: VOICE_SET, product: PROD_SET })); } catch (e) {}
 }
 function applyChoice(key) { const id = choice[key]; if (id && MODEL_IMG[id]) PHOTOS[key] = MODEL_IMG[id]; else delete PHOTOS[key]; }
 const modelOf = key => MODELS.find(m => m.id === choice[key]);
@@ -581,7 +592,7 @@ function renderSlides() {
   VERSIONS[ui.v].scenes.forEach((s, idx) => {
     const el = document.createElement("section");
     el.className = "slide"; el.setAttribute("aria-label", `${idx + 1}번 장면`);
-    const key = ui.v + "-" + idx, m = modelOf(key);
+    const key = sceneKey(ui.v, idx), m = modelOf(key);
     el.innerHTML = `
       <div class="frame"><canvas width="540" height="960"></canvas></div>
       <div class="meta"><span class="stage" style="background:${STAGE_COLOR[s.stage]}">${s.stage}</span><span class="when">${idx + 1}/${VERSIONS[ui.v].scenes.length} · ${s.t}</span><span class="tag">${m ? "모델 · 메이크업 " + m.phase : "일러스트 시안"}</span></div>
@@ -941,7 +952,7 @@ async function removeUserPhoto(m) {
 let pick = { idx: 0, cat: "전체" };
 function openPicker(idx) { pick = { idx, cat: "전체" }; renderPicker(); $("pickSheet").hidden = false; $("pickSheet").querySelector(".panel").scrollTop = 0; }
 function renderPicker() {
-  const key = ui.v + "-" + pick.idx, s = VERSIONS[ui.v].scenes[pick.idx];
+  const key = sceneKey(ui.v, pick.idx), s = VERSIONS[ui.v].scenes[pick.idx];
   $("pickTitle").textContent = `${ui.v}안 ${pick.idx + 1}번 장면 사진`;
   $("pickNote").textContent = s.shot;
   chipRow($("pchips"), pick.cat, c => { pick.cat = c; renderPicker(); });
@@ -953,7 +964,7 @@ function setChoice(key, id) {
   const keepI = ui.i; renderSlides(); const t = $("track"); t.scrollLeft = t.clientWidth * keepI; ui.i = keepI;
   [...$("dots").children].forEach((d, k) => d.classList.toggle("on", k === keepI));
 }
-$("pickIllu").addEventListener("click", () => setChoice(ui.v + "-" + pick.idx, null));
+$("pickIllu").addEventListener("click", () => setChoice(sceneKey(ui.v, pick.idx), null));
 $("pickClose").addEventListener("click", () => { $("pickSheet").hidden = true; });
 $("pickSheet").addEventListener("click", e => { if (e.target === $("pickSheet")) $("pickSheet").hidden = true; });
 

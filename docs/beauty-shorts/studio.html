@@ -93,6 +93,7 @@ header.top { display: flex; flex-wrap: wrap; align-items: flex-end; justify-cont
 .plan-head small { font-family: var(--body); font-size: 13px; color: var(--muted); margin-left: 6px; }
 .plan .mk-card ul { user-select: text; }
 .lenrow { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: -4px 0 12px; }
+.lenrow small { font-size: 12px; color: var(--muted); margin-left: 6px; }
 .lenrow span { font-size: 13px; color: var(--muted); font-weight: 700; margin-right: 4px; }
 .lenrow button { border: 1px solid var(--line); background: var(--panel); color: var(--fg); border-radius: 999px; padding: 6px 14px; font: 500 14px var(--body); cursor: pointer; }
 .lenrow button[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--bg); }
@@ -159,7 +160,7 @@ header.top { display: flex; flex-wrap: wrap; align-items: flex-end; justify-cont
     <div class="mk-body">
       <div class="cchips" id="catChips" role="group" aria-label="제품 유형"></div>
       <div class="mk-row">
-        <div class="lenseg" id="lenSeg" role="group" aria-label="길이"><button type="button">15초</button><button type="button">30초</button><button type="button">45초</button><button type="button">60초</button><button type="button">65초</button></div>
+        <div class="lenseg" id="lenSeg" role="group" aria-label="길이"><button type="button">5초</button><button type="button">10초</button><button type="button">15초</button><button type="button">30초</button><button type="button">45초</button><button type="button">60초</button><button type="button">65초</button></div>
         <label class="mk-field">제품명 <input type="text" id="mkName" autocomplete="off"></label>
         <label class="mk-field" id="mkColorRow">대표 색상 <input type="color" id="mkColor"></label>
         <label class="toggle"><input type="checkbox" id="mkAiToggle"> AI 모델로 제작</label>
@@ -332,7 +333,7 @@ try {
 } catch (e) {}
 function persist() {
   try {
-    const subs = {}; for (const k in VERSIONS) subs[k] = VERSIONS[k].scenes.map(s => s.sub);
+    const subs = {}; for (const k in VERSIONS) subs[k] = (VERSIONS[k]._all || VERSIONS[k].scenes).map(s => s.sub);
     localStorage.setItem("bs-studio", JSON.stringify({ v: state.v, subs }));
   } catch (e) {}
 }
@@ -448,7 +449,7 @@ function wrap(ctx, text, maxW) {
 function drawScene(ctx, v, idx, opts = {}) {
   const s = VERSIONS[v].scenes[idx];
   ctx.save(); ctx.clearRect(0, 0, W, H);
-  const photo = PHOTOS[v + "-" + idx];
+  const photo = PHOTOS[typeof sceneKey === "function" ? sceneKey(v, idx) : v + "-" + idx];
   if (photo) {
     ctx.fillStyle = "#ffffff"; ctx.fillRect(0, 0, W, H); // 배경이 투명한 사진 대비
     const r = Math.max(W / photo.naturalWidth, H / photo.naturalHeight), pw = photo.naturalWidth * r, ph = photo.naturalHeight * r;
@@ -555,7 +556,7 @@ function boardCanvas(v) {
 
 /* ---------- 영상 길이 (15·30·45·60·65초) ---------- */
 // 장면 길이 비율을 지키며 전체를 L초로 맞춘다 (장면마다 최소 1초)
-const LEN_OPTS = [15, 30, 45, 60, 65];
+const LEN_OPTS = [5, 10, 15, 30, 45, 60, 65];
 const secOf = x => { const [m, s] = x.split(":").map(Number); return m * 60 + s; };
 const clock = s => Math.floor(s / 60) + ":" + String(s % 60).padStart(2, "0");
 function retimeScenes(scenes, L, base) {
@@ -564,18 +565,29 @@ function retimeScenes(scenes, L, base) {
   let diff = L - out.reduce((a, b) => a + b, 0);
   const order = raw.map((r, i) => [r - Math.floor(r), i]).sort((a, b) => b[0] - a[0]).map(x => x[1]);
   for (let k = 0; diff > 0; k++) { out[order[k % order.length]]++; diff--; }
-  while (diff < 0) { out[out.indexOf(Math.max(...out))]--; diff++; }
+  while (diff < 0 && Math.max(...out) > 1) { out[out.indexOf(Math.max(...out))]--; diff++; }
   let t = 0; scenes.forEach((s, i) => { s.t = clock(t) + "–" + clock(t + out[i]); t += out[i]; });
 }
 const LEN_SET = {}; // 버전 → 고른 길이(초). 없으면 원래 길이
+// 짧은 길이(5·10초 등)는 장면을 다 넣을 수 없어 핵심만 남긴다: 첫 장면(후킹) + 가운데에서 고르게 + 마지막(링크)
+function pickScenes(all, L) {
+  const n = Math.max(3, Math.floor(L / 1.3));
+  if (all.length <= n) return all.slice();
+  const mid = all.slice(1, -1), m = n - 2, keep = [];
+  for (let j = 0; j < m; j++) keep.push(mid[Math.min(mid.length - 1, Math.floor((j + 0.5) * mid.length / m))]);
+  return [all[0], ...keep, all[all.length - 1]];
+}
 function setLength(v, L) {
   const V = VERSIONS[v]; if (!V) return;
-  if (!V._t0) { V._t0 = V.scenes.map(s => s.t); V._cam0 = V.scenes.map(s => s.cam); }
-  if (L) { LEN_SET[v] = L; retimeScenes(V.scenes, L, V._t0); } else { delete LEN_SET[v]; V.scenes.forEach((s, i) => { s.t = V._t0[i]; }); }
-  V.scenes.forEach((s, i) => { const [a, b] = s.t.split("–").map(secOf), d = b - a; s.cam = V._cam0[i] + (d >= 5 ? ` · 이 장면은 ${d}초 — 같은 구도는 4초를 넘기지 말고 앵글 ${Math.ceil(d / 3)}개로 나눠 찍기` : ""); });
+  if (!V._all) { V._all = V.scenes.slice(); V._all.forEach((s, i) => { s._i = i; s._t0 = s.t; s._cam0 = s.cam; }); }
+  V.scenes = L ? pickScenes(V._all, L) : V._all.slice();
+  if (L) { LEN_SET[v] = L; retimeScenes(V.scenes, L, V.scenes.map(s => s._t0)); } else { delete LEN_SET[v]; V.scenes.forEach(s => { s.t = s._t0; }); }
+  V.scenes.forEach(s => { const [a, b] = s.t.split("–").map(secOf), d = b - a; s.cam = s._cam0 + (d >= 5 ? ` · 이 장면은 ${d}초 — 같은 구도는 4초를 넘기지 말고 앵글 ${Math.ceil(d / 3)}개로 나눠 찍기` : ""); });
 }
+// 장면 사진·모델 선택은 원래 장면 번호로 묶어 둔다 (길이를 줄여 장면이 빠져도 그대로)
+const sceneKey = (v, idx) => { const s = VERSIONS[v].scenes[idx]; return v + "-" + (s && s._i != null ? s._i : idx); };
 const versionSec = v => secOf(VERSIONS[v].scenes[VERSIONS[v].scenes.length - 1].t.split("–")[1]);
-const baseSec = v => { const V = VERSIONS[v]; return secOf((V._t0 || V.scenes.map(s => s.t))[V.scenes.length - 1].split("–")[1]); };
+const baseSec = v => { const V = VERSIONS[v], a = V._all || V.scenes, s = a[a.length - 1]; return secOf((s._t0 || s.t).split("–")[1]); };
 
 /* ---------- UI ---------- */
 const $ = id => document.getElementById(id);
@@ -616,7 +628,7 @@ function renderScenes() {
     spans[0].textContent = s.shot; spans[1].textContent = s.cam; spans[2].textContent = s.say; spans[3].textContent = s.emo || "—"; spans[4].textContent = s.fx;
     const ta = el.querySelector("textarea"), flag = el.querySelector(".flag"), cnt = el.querySelector(".count");
     ta.value = s.sub;
-    const key = state.v + "-" + idx, fileIn = el.querySelector('input[type="file"]'), clr = el.querySelector("[data-clear]"), pname = el.querySelector(".pname");
+    const key = sceneKey(state.v, idx), fileIn = el.querySelector('input[type="file"]'), clr = el.querySelector("[data-clear]"), pname = el.querySelector(".pname");
     const syncPhoto = () => { clr.hidden = !PHOTOS[key]; pname.textContent = PHOTOS[key] ? "실사 사진 사용 중" : "없으면 일러스트 시안"; };
     syncPhoto();
     fileIn.addEventListener("change", () => {
@@ -654,6 +666,8 @@ function renderLen() {
   const mk = (L, text) => { const b = document.createElement("button"); b.type = "button"; b.textContent = text; b.setAttribute("aria-pressed", String((LEN_SET[state.v] || null) === L)); b.onclick = () => { setLength(state.v, L); saveLen(); render(); }; box.appendChild(b); };
   mk(null, `원래 ${baseSec(state.v)}초`);
   LEN_OPTS.forEach(L => mk(L, L + "초"));
+  const V = VERSIONS[state.v];
+  if (V._all && V.scenes.length < V._all.length) { const n = document.createElement("small"); n.textContent = `장면 ${V._all.length}개 중 핵심 ${V.scenes.length}개만`; box.appendChild(n); }
 }
 function saveLen() { try { localStorage.setItem("bs-len", JSON.stringify(LEN_SET)); } catch (e) {} }
 function render() { renderTabs(); renderLen(); renderScenes(); renderPreview(); if (typeof renderPlan === "function" && document.getElementById("planBody")) renderPlan(); }
@@ -962,12 +976,15 @@ const AI_CHECK = [
   "AI 음성(TTS)을 쓰면 설명란에 표기, 실제 후기처럼 연기하지 않기",
 ];
 const AI_RISKY = ["써봤", "써보니", "써 보니", "써본", "발라봤", "인생템", "제 피부", "제가", "일주일", "한 달", "추가했", "손이 먼저", "아침마다 쓰는", "매일 아침 여는"];
-let MAKER = { cat: "skin", len: 1, name: "", color: "#c8566e", ai: true, built: false };
-try { const m = JSON.parse(localStorage.getItem("bs-studio-maker") || "null"); if (m && CATS[m.cat]) MAKER = { ...MAKER, ...m }; } catch (e) {}
+let MAKER = { cat: "skin", len: 3, lenV: 2, name: "", color: "#c8566e", ai: true, built: false };
+try {
+  const m = JSON.parse(localStorage.getItem("bs-studio-maker") || "null");
+  if (m && CATS[m.cat]) { if (m.lenV !== 2) { m.len = Math.max(0, [5, 10, 15, 30, 45, 60, 65].indexOf([15, 30, 45, 60, 65][m.len] || 30)); m.lenV = 2; } MAKER = { ...MAKER, ...m }; }
+} catch (e) {}
 DISCLOSE.ai = MAKER.ai;
 const fmt = s => Math.floor(s / 60) + ":" + String(s % 60).padStart(2, "0");
 function buildVersion(ti) {
-  const c = CATS[MAKER.cat], T = TYPES[ti], L = LEN_OPTS[MAKER.len] || 30, P = MAKER.name.trim() || PRODUCT.name, col = [0, 1, 2, 2, 2][MAKER.len] ?? 1;
+  const c = CATS[MAKER.cat], T = TYPES[ti], L = LEN_OPTS[MAKER.len] || 30, P = MAKER.name.trim() || PRODUCT.name, col = L <= 15 ? 0 : L <= 30 ? 1 : 2;
   const scenes = []; let t = 0;
   c.scenes.forEach((base, k) => {
     const d = SLOT_SEC[k][col]; if (!d) return;
@@ -1007,7 +1024,9 @@ function buildVersion(ti) {
   });
   // 후킹 직후 제품을 바로 보여준다 (15초는 열기 칸이 없으니 제형 칸에 제품 등장)
   if (scenes[1]) scenes[1].shot += " — 첫 장면 직후 " + P + " 등장";
-  if (t !== L) retimeScenes(scenes, L); // 칸 구성(15·25·50초)을 고른 길이로 늘이거나 줄인다
+  const kept = pickScenes(scenes, L); // 5·10초처럼 짧으면 핵심 장면만
+  if (t !== L || kept.length < scenes.length) retimeScenes(kept, L, kept.map(x => x.t)); // 칸 구성(15·25·50초)을 고른 길이로 늘이거나 줄인다
+  scenes.length = 0; scenes.push(...kept);
   return { name: `${T.name} ${L}초`, note: `${T.name} — ${T.desc} ${c.name}(${c.sub}) · ${L}초. [ ]는 실제 상품 정보로 교체.${MAKER.ai ? " AI 모델 제작용: [실촬영] 장면은 실제 제품을 촬영해 합성." : ""}`, scenes };
 }
 // 단계 문장을 자막 한 줄(14자 안팎)로 — 말줄임표 없이 띄어쓰기에서 자른다
