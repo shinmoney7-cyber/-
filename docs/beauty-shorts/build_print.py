@@ -5,6 +5,8 @@ scene image strip under each version's script) and prints it to PDF with
 headless Chromium via Playwright.
 
     python docs/beauty-shorts/build_print.py --fonts <dir with bhs.ttf, noto400.ttf, noto700.ttf>
+
+폰트는 Google Fonts에서 받는다 (Black Han Sans, Noto Sans KR 400·700 TTF). Word는 build_docx.js, 장면 이미지는 build_examples.js.
 """
 import argparse
 import datetime as dt
