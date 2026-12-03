@@ -70,7 +70,7 @@ while (i < src.length) {
   if (chk) children.push(new Paragraph({ children: runs('☐  ' + chk[1]) }));
   else if (li) children.push(new Paragraph({ bullet: { level: li[1].length ? 1 : 0 }, children: runs(li[2]) }));
   else if (l.startsWith('# ')) children.push(new Paragraph({ heading: HeadingLevel.TITLE, spacing: { after: 120 }, children: runs(l.slice(2), { size: 36, bold: true, color: ACCENT }) }));
-  else if (l.startsWith('## ')) { const m = l.match(/^## \d+\. ([A-F])안/); curV = m ? m[1] : null; children.push(new Paragraph({ heading: HeadingLevel.HEADING_1, pageBreakBefore: !!m, spacing: { before: 240, after: 120 }, children: runs(l.slice(3), { size: 28, bold: true, color: ACCENT }) })); }
+  else if (l.startsWith('## ')) { const m = l.match(/^## \d+\. ([A-FH])안/); curV = m ? m[1] : null; children.push(new Paragraph({ heading: HeadingLevel.HEADING_1, pageBreakBefore: !!m, spacing: { before: 240, after: 120 }, children: runs(l.slice(3), { size: 28, bold: true, color: ACCENT }) })); }
   else if (l.startsWith('### ')) children.push(new Paragraph({ heading: HeadingLevel.HEADING_2, spacing: { before: 160, after: 80 }, children: runs(l.slice(4), { size: 23, bold: true, color: ACCENT }) }));
   else if (l.startsWith('> ')) children.push(new Paragraph({ indent: { left: 240 }, border: { left: { style: BorderStyle.SINGLE, size: 12, color: 'D81B60', space: 8 } }, children: runs(l.slice(2), { italics: true, color: '6A2A4F' }) }));
   else if (l.startsWith('---')) children.push(new Paragraph({ border: { bottom: { style: BorderStyle.SINGLE, size: 4, color: 'D6A9BF', space: 4 } } }));

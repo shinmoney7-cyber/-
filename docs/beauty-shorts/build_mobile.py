@@ -64,6 +64,13 @@ SCENE_PHOTOS = {
     "F-10": "ref_cardigan_makeup_smile.webp",
     "F-11": "ref_cardigan_makeup_tied.webp",
     "F-12": "ref_cardigan_makeup_smile.webp",
+    "H-0": "ref_cardigan_bare_loose.webp",
+    "H-4": "ref_cardigan_bare_loose.webp",
+    "H-5": "ref_cardigan_bare_tied.webp",
+    "H-6": "ref_cardigan_bare_tied.webp",
+    "H-7": "ref_cardigan_bare_tied.webp",
+    "H-8": "ref_cardigan_bare_loose.webp",
+    "H-9": "ref_cardigan_bare_loose.webp",
 }
 
 

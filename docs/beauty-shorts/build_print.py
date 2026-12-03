@@ -87,7 +87,7 @@ def convert(md):
         if l.startswith("# "):
             out.append(f"<h1>{inline(l[2:])}</h1>")
         elif l.startswith("## "):
-            m = re.match(r"^## \d+\. ([A-F])안", l)
+            m = re.match(r"^## \d+\. ([A-FH])안", l)
             cur_v = m.group(1) if m else None
             cls = ' class="ver"' if m else ""
             out.append(f"<h2{cls}>{inline(l[3:])}</h2>")
