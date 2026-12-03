@@ -98,6 +98,7 @@ job ID 목록은 `jobs.json` 참고.
 
 | 파일 | 메이크업 | 내용 |
 |---|---|---|
+| `reference/ref_add_darkhair_bluknit_bare.webp` | 전 | 흑갈색 머리 · 하늘색 니트 · 생얼 — 아래 메이크업 사진에서 메이크업만 지운 편집본 (Abocado · GPT Image 2 Edit, 2026-12-03). 전후 짝 |
 | `reference/ref_add_darkhair_bluknit_smile.webp` | 후 | 흑갈색 머리 · 하늘색 니트 · 활짝 웃음 |
 | `reference/ref_add_bubblegum.webp` | 후 | 브라운 머리 · 하늘색 니트 · 풍선껌 (귀여움 표정용) |
 | `reference/ref_add_bob_whitetee.webp` | 후 | 브라운 단발 · 흰 티셔츠 · 미소 |
