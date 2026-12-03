@@ -37,6 +37,9 @@ body { background: var(--bg); color: var(--fg); font-family: var(--body); font-s
 .seg button { border: 0; background: transparent; color: var(--fg); border-radius: 9px; padding: 8px 4px; font: 500 13px var(--body); cursor: pointer; }
 .seg button b { font-family: var(--display); font-weight: 400; font-size: 16px; color: var(--accent); margin-right: 4px; }
 .seg button[aria-pressed="true"] { background: var(--accent-soft); }
+.lenrow { display: grid; grid-template-columns: repeat(6, 1fr); gap: 4px; }
+.lenrow button { border: 1px solid var(--line); background: var(--panel); color: var(--fg); border-radius: 999px; padding: 5px 2px; font: 500 12px var(--body); cursor: pointer; white-space: nowrap; }
+.lenrow button[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--bg); }
 button:focus-visible, textarea:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 
 .track { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
@@ -135,6 +138,7 @@ button:focus-visible, textarea:focus-visible { outline: 2px solid var(--accent);
     <div class="title"><h1>뷰티쇼츠</h1><button class="prod" id="prodBtn" type="button"><span id="prodName">수분 세럼 ABC</span> · 제품 바꾸기</button></div>
     <div class="views" role="group" aria-label="화면"><button id="vScript" aria-pressed="true">대본</button><button id="vModel" aria-pressed="false">모델</button><button id="vLib" aria-pressed="false">자료</button></div>
     <div class="seg" id="seg" role="group" aria-label="대본 버전"></div>
+    <div class="lenrow" id="lenRow" role="group" aria-label="영상 길이"></div>
   </header>
   <main id="scriptView">
     <div class="track" id="track" aria-label="장면 넘기기"></div>
@@ -505,6 +509,30 @@ function boardCanvas(v) {
   return c;
 }
 
+/* ---------- 영상 길이 (15·30·45·60·65초) ---------- */
+// 장면 길이 비율을 지키며 전체를 L초로 맞춘다 (장면마다 최소 1초)
+const LEN_OPTS = [15, 30, 45, 60, 65];
+const secOf = x => { const [m, s] = x.split(":").map(Number); return m * 60 + s; };
+const clock = s => Math.floor(s / 60) + ":" + String(s % 60).padStart(2, "0");
+function retimeScenes(scenes, L, base) {
+  const ds = (base || scenes.map(s => s.t)).map(t => { const [a, b] = t.split("–").map(secOf); return b - a; });
+  const T = ds.reduce((a, b) => a + b, 0), raw = ds.map(d => d * L / T), out = raw.map(r => Math.max(1, Math.floor(r)));
+  let diff = L - out.reduce((a, b) => a + b, 0);
+  const order = raw.map((r, i) => [r - Math.floor(r), i]).sort((a, b) => b[0] - a[0]).map(x => x[1]);
+  for (let k = 0; diff > 0; k++) { out[order[k % order.length]]++; diff--; }
+  while (diff < 0) { out[out.indexOf(Math.max(...out))]--; diff++; }
+  let t = 0; scenes.forEach((s, i) => { s.t = clock(t) + "–" + clock(t + out[i]); t += out[i]; });
+}
+const LEN_SET = {}; // 버전 → 고른 길이(초). 없으면 원래 길이
+function setLength(v, L) {
+  const V = VERSIONS[v]; if (!V) return;
+  if (!V._t0) { V._t0 = V.scenes.map(s => s.t); V._cam0 = V.scenes.map(s => s.cam); }
+  if (L) { LEN_SET[v] = L; retimeScenes(V.scenes, L, V._t0); } else { delete LEN_SET[v]; V.scenes.forEach((s, i) => { s.t = V._t0[i]; }); }
+  V.scenes.forEach((s, i) => { const [a, b] = s.t.split("–").map(secOf), d = b - a; s.cam = V._cam0[i] + (d >= 5 ? ` · 이 장면은 ${d}초 — 같은 구도는 4초를 넘기지 말고 앵글 ${Math.ceil(d / 3)}개로 나눠 찍기` : ""); });
+}
+const versionSec = v => secOf(VERSIONS[v].scenes[VERSIONS[v].scenes.length - 1].t.split("–")[1]);
+const baseSec = v => { const V = VERSIONS[v]; return secOf((V._t0 || V.scenes.map(s => s.t))[V.scenes.length - 1].split("–")[1]); };
+
 
 
 /* ---------- mobile UI ---------- */
@@ -582,7 +610,13 @@ function renderSlides() {
   $("dots").innerHTML = VERSIONS[ui.v].scenes.map((_, k) => `<i class="${k === 0 ? "on" : ""}"></i>`).join("");
   track.scrollLeft = 0;
 }
-function render() { renderSeg(); renderSlides(); }
+function renderLen() {
+  const box = $("lenRow"); box.innerHTML = "";
+  const mk = (L, text) => { const b = document.createElement("button"); b.type = "button"; b.textContent = text; b.setAttribute("aria-pressed", String((LEN_SET[ui.v] || null) === L)); b.onclick = () => { stopPlay(); setLength(ui.v, L); try { localStorage.setItem("bs-len", JSON.stringify(LEN_SET)); } catch (e) {} render(); if (panel) renderPanel(); }; box.appendChild(b); };
+  mk(null, `원래 ${baseSec(ui.v)}초`);
+  LEN_OPTS.forEach(L => mk(L, L + "초"));
+}
+function render() { renderSeg(); renderLen(); renderSlides(); }
 $("track").addEventListener("scroll", () => {
   const t = $("track"), i = Math.round(t.scrollLeft / t.clientWidth);
   if (i !== ui.i) { ui.i = i; [...$("dots").children].forEach((d, k) => d.classList.toggle("on", k === i)); if (panel === "sub" && !playing) renderPanel(); }
@@ -964,7 +998,7 @@ $("docSheet").addEventListener("click", e => { if (e.target === $("docSheet")) $
 function setView(v) {
   for (const [id, name] of [["vScript", "script"], ["vModel", "model"], ["vLib", "lib"]]) $(id).setAttribute("aria-pressed", String(v === name));
   const script = v === "script";
-  $("scriptView").hidden = !script; $("seg").hidden = !script; $("bar").hidden = !script; if (!script) { closePanel(); stopPlay(); }
+  $("scriptView").hidden = !script; $("seg").hidden = !script; $("lenRow").hidden = !script; $("bar").hidden = !script; if (!script) { closePanel(); stopPlay(); }
   $("modelView").hidden = v !== "model"; $("libView").hidden = v !== "lib";
   if (v === "model") renderModels(); if (v === "lib") renderLib();
   window.scrollTo(0, 0);
@@ -973,6 +1007,7 @@ $("vScript").addEventListener("click", () => setView("script"));
 $("vModel").addEventListener("click", () => setView("model"));
 $("vLib").addEventListener("click", () => setView("lib"));
 
+try { const ls = JSON.parse(localStorage.getItem("bs-len") || "null"); if (ls) for (const v in ls) if (VERSIONS[v] && LEN_OPTS.includes(ls[v])) setLength(v, ls[v]); } catch (e) {}
 render();
 const photoLoads = MODELS.map(m => new Promise(res => {
   const img = new Image(); img.onload = () => { MODEL_IMG[m.id] = img; res(); }; img.onerror = res; img.src = m.src;

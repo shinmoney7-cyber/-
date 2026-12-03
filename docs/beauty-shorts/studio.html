@@ -92,6 +92,10 @@ header.top { display: flex; flex-wrap: wrap; align-items: flex-end; justify-cont
 .plan-head h2 { font-family: var(--display); font-weight: 400; font-size: 22px; margin: 0; }
 .plan-head small { font-family: var(--body); font-size: 13px; color: var(--muted); margin-left: 6px; }
 .plan .mk-card ul { user-select: text; }
+.lenrow { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: -4px 0 12px; }
+.lenrow span { font-size: 13px; color: var(--muted); font-weight: 700; margin-right: 4px; }
+.lenrow button { border: 1px solid var(--line); background: var(--panel); color: var(--fg); border-radius: 999px; padding: 6px 14px; font: 500 14px var(--body); cursor: pointer; }
+.lenrow button[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--bg); }
 .maker { margin-top: 18px; background: var(--panel); border: 1px solid var(--line); border-radius: 14px; }
 .maker summary { cursor: pointer; padding: 14px 16px; font-family: var(--display); font-size: 20px; list-style-position: inside; }
 .maker summary span { font-family: var(--body); font-size: 13px; color: var(--muted); margin-left: 8px; }
@@ -155,7 +159,7 @@ header.top { display: flex; flex-wrap: wrap; align-items: flex-end; justify-cont
     <div class="mk-body">
       <div class="cchips" id="catChips" role="group" aria-label="제품 유형"></div>
       <div class="mk-row">
-        <div class="lenseg" id="lenSeg" role="group" aria-label="길이"><button type="button">15초</button><button type="button">25초</button><button type="button">50초</button></div>
+        <div class="lenseg" id="lenSeg" role="group" aria-label="길이"><button type="button">15초</button><button type="button">30초</button><button type="button">45초</button><button type="button">60초</button><button type="button">65초</button></div>
         <label class="mk-field">제품명 <input type="text" id="mkName" autocomplete="off"></label>
         <label class="mk-field" id="mkColorRow">대표 색상 <input type="color" id="mkColor"></label>
         <label class="toggle"><input type="checkbox" id="mkAiToggle"> AI 모델로 제작</label>
@@ -176,6 +180,7 @@ header.top { display: flex; flex-wrap: wrap; align-items: flex-end; justify-cont
   </details>
 
   <div class="tabs" role="tablist" id="tabs"></div>
+  <div class="lenrow" id="lenRow" role="group" aria-label="영상 길이"></div>
   <p class="vnote" id="vnote"></p>
 
   <div class="grid">
@@ -548,6 +553,30 @@ function boardCanvas(v) {
   return c;
 }
 
+/* ---------- 영상 길이 (15·30·45·60·65초) ---------- */
+// 장면 길이 비율을 지키며 전체를 L초로 맞춘다 (장면마다 최소 1초)
+const LEN_OPTS = [15, 30, 45, 60, 65];
+const secOf = x => { const [m, s] = x.split(":").map(Number); return m * 60 + s; };
+const clock = s => Math.floor(s / 60) + ":" + String(s % 60).padStart(2, "0");
+function retimeScenes(scenes, L, base) {
+  const ds = (base || scenes.map(s => s.t)).map(t => { const [a, b] = t.split("–").map(secOf); return b - a; });
+  const T = ds.reduce((a, b) => a + b, 0), raw = ds.map(d => d * L / T), out = raw.map(r => Math.max(1, Math.floor(r)));
+  let diff = L - out.reduce((a, b) => a + b, 0);
+  const order = raw.map((r, i) => [r - Math.floor(r), i]).sort((a, b) => b[0] - a[0]).map(x => x[1]);
+  for (let k = 0; diff > 0; k++) { out[order[k % order.length]]++; diff--; }
+  while (diff < 0) { out[out.indexOf(Math.max(...out))]--; diff++; }
+  let t = 0; scenes.forEach((s, i) => { s.t = clock(t) + "–" + clock(t + out[i]); t += out[i]; });
+}
+const LEN_SET = {}; // 버전 → 고른 길이(초). 없으면 원래 길이
+function setLength(v, L) {
+  const V = VERSIONS[v]; if (!V) return;
+  if (!V._t0) { V._t0 = V.scenes.map(s => s.t); V._cam0 = V.scenes.map(s => s.cam); }
+  if (L) { LEN_SET[v] = L; retimeScenes(V.scenes, L, V._t0); } else { delete LEN_SET[v]; V.scenes.forEach((s, i) => { s.t = V._t0[i]; }); }
+  V.scenes.forEach((s, i) => { const [a, b] = s.t.split("–").map(secOf), d = b - a; s.cam = V._cam0[i] + (d >= 5 ? ` · 이 장면은 ${d}초 — 같은 구도는 4초를 넘기지 말고 앵글 ${Math.ceil(d / 3)}개로 나눠 찍기` : ""); });
+}
+const versionSec = v => secOf(VERSIONS[v].scenes[VERSIONS[v].scenes.length - 1].t.split("–")[1]);
+const baseSec = v => { const V = VERSIONS[v]; return secOf((V._t0 || V.scenes.map(s => s.t))[V.scenes.length - 1].split("–")[1]); };
+
 /* ---------- UI ---------- */
 const $ = id => document.getElementById(id);
 const preview = $("preview"), pctx = preview.getContext("2d");
@@ -619,7 +648,15 @@ function select(idx, force) {
   document.querySelectorAll(".scene").forEach((n, k) => n.classList.toggle("active", k === idx));
   renderPreview();
 }
-function render() { renderTabs(); renderScenes(); renderPreview(); if (typeof renderPlan === "function" && document.getElementById("planBody")) renderPlan(); }
+function renderLen() {
+  const box = $("lenRow"); box.innerHTML = "";
+  const lab = document.createElement("span"); lab.textContent = "영상 길이"; box.appendChild(lab);
+  const mk = (L, text) => { const b = document.createElement("button"); b.type = "button"; b.textContent = text; b.setAttribute("aria-pressed", String((LEN_SET[state.v] || null) === L)); b.onclick = () => { setLength(state.v, L); saveLen(); render(); }; box.appendChild(b); };
+  mk(null, `원래 ${baseSec(state.v)}초`);
+  LEN_OPTS.forEach(L => mk(L, L + "초"));
+}
+function saveLen() { try { localStorage.setItem("bs-len", JSON.stringify(LEN_SET)); } catch (e) {} }
+function render() { renderTabs(); renderLen(); renderScenes(); renderPreview(); if (typeof renderPlan === "function" && document.getElementById("planBody")) renderPlan(); }
 function show(canvas, title, cls) {
   const img = $("outImg"); img.src = canvas.toDataURL("image/png"); img.className = cls; img.alt = title;
   $("outTitle").textContent = title; $("output").hidden = false;
@@ -930,10 +967,10 @@ try { const m = JSON.parse(localStorage.getItem("bs-studio-maker") || "null"); i
 DISCLOSE.ai = MAKER.ai;
 const fmt = s => Math.floor(s / 60) + ":" + String(s % 60).padStart(2, "0");
 function buildVersion(ti) {
-  const c = CATS[MAKER.cat], T = TYPES[ti], L = [15, 25, 50][MAKER.len], P = MAKER.name.trim() || PRODUCT.name;
+  const c = CATS[MAKER.cat], T = TYPES[ti], L = LEN_OPTS[MAKER.len] || 30, P = MAKER.name.trim() || PRODUCT.name, col = [0, 1, 2, 2, 2][MAKER.len] ?? 1;
   const scenes = []; let t = 0;
   c.scenes.forEach((base, k) => {
-    const d = SLOT_SEC[k][MAKER.len]; if (!d) return;
+    const d = SLOT_SEC[k][col]; if (!d) return;
     let row = k === 0 ? T.hook(c) : base;
     if (k === c.scenes.length - 1) row = [...base.slice(0, 2), T.cta[0], T.cta[1], ...base.slice(4)];
     const [kind, shot, say, sub, cam, fx, flag] = row, put = x => x.split("{P}").join(P);
@@ -970,6 +1007,7 @@ function buildVersion(ti) {
   });
   // 후킹 직후 제품을 바로 보여준다 (15초는 열기 칸이 없으니 제형 칸에 제품 등장)
   if (scenes[1]) scenes[1].shot += " — 첫 장면 직후 " + P + " 등장";
+  if (t !== L) retimeScenes(scenes, L); // 칸 구성(15·25·50초)을 고른 길이로 늘이거나 줄인다
   return { name: `${T.name} ${L}초`, note: `${T.name} — ${T.desc} ${c.name}(${c.sub}) · ${L}초. [ ]는 실제 상품 정보로 교체.${MAKER.ai ? " AI 모델 제작용: [실촬영] 장면은 실제 제품을 촬영해 합성." : ""}`, scenes };
 }
 // 단계 문장을 자막 한 줄(14자 안팎)로 — 말줄임표 없이 띄어쓰기에서 자른다
@@ -980,11 +1018,11 @@ function shortSub(x) {
   const cut = out.slice(0, 17).lastIndexOf(" ");
   return (cut > 4 ? out.slice(0, cut) : out.slice(0, 15)).replace(/[\s→,]+$/, "");
 }
-function buildAll() { TYPES.forEach((T, i) => { VERSIONS[T.key] = buildVersion(i); }); }
+function buildAll() { TYPES.forEach((T, i) => { VERSIONS[T.key] = buildVersion(i); if (LEN_SET[T.key]) setLength(T.key, LEN_SET[T.key]); }); }
 
 // 기획안 — 후킹 · 문제점과 전/후 변화 · SEO(검색 최적화) · GEO(AI 검색·답변 최적화) · 홍보 효과 극대화
 function planData(ti) {
-  const c = CATS[MAKER.cat], T = TYPES[ti], L = [15, 25, 50][MAKER.len], P = MAKER.name.trim() || PRODUCT.name, o = c.seo, kw = o.kw;
+  const c = CATS[MAKER.cat], T = TYPES[ti], L = LEN_OPTS[MAKER.len] || 30, P = MAKER.name.trim() || PRODUCT.name, o = c.seo, kw = o.kw;
   const tag = x => "#" + x.replace(/\s/g, "");
   const steps = c.howto.map(x => x.replace(/\s*\(.*?\)/g, ""));
   return {
@@ -1128,7 +1166,8 @@ $("planCopy").addEventListener("click", async () => {
   setTimeout(() => { $("planCopy").textContent = "기획안 글로 복사"; }, 2000);
 });
 
-window.BS = { VERSIONS, sceneCanvas, boardCanvas, CATS, buildVersion, MAKER };
+try { const ls = JSON.parse(localStorage.getItem("bs-len") || "null"); if (ls) for (const v in ls) if (VERSIONS[v] && LEN_OPTS.includes(ls[v])) setLength(v, ls[v]); } catch (e) {}
+window.BS = { VERSIONS, sceneCanvas, boardCanvas, CATS, buildVersion, MAKER, setLength };
 render();
 (document.fonts ? Promise.all([
   document.fonts.load("92px 'Black Han Sans'"), document.fonts.load("500 30px 'IBM Plex Mono'"),
