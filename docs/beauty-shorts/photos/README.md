@@ -104,3 +104,12 @@ job ID 목록은 `jobs.json` 참고.
 | `reference/ref_add_bob_whitetee.webp` | 후 | 브라운 단발 · 흰 티셔츠 · 미소 |
 | `reference/ref_add_full_lavender_skirt.webp` | 후 | 전신 · 라벤더 카라 니트 · 흰 스커트 |
 | `reference/ref_add_full_white_jeans.webp` | 후 | 전신 · 흰 니트 · 청바지 |
+
+## 사용 장면 · 영상 (2026-12-05, Abocado)
+
+| 파일 | 내용 |
+|---|---|
+| `reference/ref_add_darkhair_bluknit_tint_apply.webp` | 메이크업 된 모델(흑갈색 머리·하늘색 니트)이 3CE 블러 워터 틴트를 들고 팁을 입술에 대는 사진 — 모델 사진 + 제품 사진으로 GPT Image 2 Edit(낮음 품질, 64크레딧). L안 6번(2차 입술) 기본 사진 |
+| `../videos/L_3ce_tint_apply_5s.mp4` | 위 사진으로 만든 5초 영상 — 팁으로 입술에 콕 → '음-파' → 미소. Seedance 1.5 Pro, 9:16, 480p(448×864), 소리 없음(96크레딧). L안 6~7번 장면용 |
+
+AI로 만든 연출 장면이다. 발색·묻어남은 이 영상으로 단정하지 말고 실촬영 손등·컵 테스트 장면으로 보여준다.

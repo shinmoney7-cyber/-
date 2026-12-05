@@ -24,6 +24,7 @@ MODELS = [
     # 2026-11 추가 사진 (사용자 제공) — 고정 뷰티 모델과 얼굴·머리색이 달라 장면 기본값에는 쓰지 않는다
     ("add_darkhair_bluknit_bare", "ref_add_darkhair_bluknit_bare.webp", "전", "묶은 머리", "흑갈색 머리 · 하늘색 니트 · 생얼 (아래 메이크업 사진과 전후 짝)"),
     ("add_darkhair_bluknit_smile", "ref_add_darkhair_bluknit_smile.webp", "후", "묶은 머리", "흑갈색 머리 · 하늘색 니트 · 활짝 웃음"),
+    ("add_darkhair_bluknit_tint_apply", "ref_add_darkhair_bluknit_tint_apply.webp", "후", "묶은 머리", "3CE 틴트를 입술에 바르는 장면 (L안 사용 장면)"),
     ("add_bubblegum", "ref_add_bubblegum.webp", "후", "풀어 내린 머리", "브라운 머리 · 하늘색 니트 · 풍선껌(귀여움)"),
     ("add_bob_whitetee", "ref_add_bob_whitetee.webp", "후", "풀어 내린 머리", "브라운 단발 · 흰 티셔츠 · 미소"),
     ("add_full_lavender_skirt", "ref_add_full_lavender_skirt.webp", "후", "풀어 내린 머리", "전신 · 라벤더 카라 니트 · 흰 스커트"),
@@ -74,6 +75,7 @@ SCENE_PHOTOS = {
     "H-9": "ref_cardigan_bare_loose.webp",
     "L-0": "ref_add_darkhair_bluknit_smile.webp",
     "L-4": "ref_add_darkhair_bluknit_smile.webp",
+    "L-5": "ref_add_darkhair_bluknit_tint_apply.webp",
     "L-8": "ref_add_darkhair_bluknit_smile.webp",
     "L-9": "ref_add_darkhair_bluknit_smile.webp",
 }
