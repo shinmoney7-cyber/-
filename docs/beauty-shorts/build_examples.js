@@ -23,7 +23,7 @@ for (const [, v, i, f] of block.matchAll(/"([A-Z])-(\d+)": "([^"]+)"/g)) (MAP[v]
   await p.goto('file://' + page, { waitUntil: 'domcontentloaded' });
   await p.waitForFunction(() => window.BS && window.BS.ready, null, { timeout: 60000 });
   const save = async (expr, name) => { const d = await p.evaluate(expr); fs.writeFileSync(path.join(OUT, name), Buffer.from(d.split(',')[1], 'base64')); };
-  for (const v of ['A', 'B', 'C', 'D', 'E', 'F', 'H']) {
+  for (const v of ['A', 'B', 'C', 'D', 'E', 'F', 'H', 'L']) {
     await p.click('#tab-' + v); await p.waitForTimeout(200);
     for (const [i, f] of Object.entries(MAP[v] || {})) await p.setInputFiles(`#ph-${v}-${i}`, path.join(REF, f));
     await p.waitForTimeout(800);
@@ -34,5 +34,5 @@ for (const [, v, i, f] of block.matchAll(/"([A-Z])-(\d+)": "([^"]+)"/g)) (MAP[v]
   }
   await b.close(); fs.rmSync(tmp, { recursive: true, force: true });
   if (errs.length) { console.error(errs); process.exit(1); }
-  console.log('examples: A~F, H');
+  console.log('examples: A~F, H, L');
 })();

@@ -72,6 +72,10 @@ SCENE_PHOTOS = {
     "H-7": "ref_cardigan_bare_tied.webp",
     "H-8": "ref_cardigan_bare_loose.webp",
     "H-9": "ref_cardigan_bare_loose.webp",
+    "L-0": "ref_add_darkhair_bluknit_smile.webp",
+    "L-4": "ref_add_darkhair_bluknit_smile.webp",
+    "L-8": "ref_add_darkhair_bluknit_smile.webp",
+    "L-9": "ref_add_darkhair_bluknit_smile.webp",
 }
 
 
