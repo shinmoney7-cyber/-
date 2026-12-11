@@ -118,4 +118,4 @@ AI로 만든 연출 장면이다. 발색·묻어남은 이 영상으로 단정�
 
 | 파일 | 내용 |
 |---|---|
-| `extra/darkhair_wedding_smile.webp` | 흑갈색 머리 모델 · 웨딩 분위기(흰 장미·핑크 꽃벽, 면사포, 흰 새틴 드레스, 따뜻한 아이보리 빛) · 웃는 얼굴. GPT Image 2 Edit(낮음 품질, 768×1344, 41크레딧). 같은 연출로 평상복 버전은 크레딧 충전 후 제작 예정 |
+| `extra/darkhair_wedding_smile.webp` (뷰티 모델 사진으로도 등록: `reference/ref_add_darkhair_wedding_smile.webp`) | 흑갈색 머리 모델 · 웨딩 분위기(흰 장미·핑크 꽃벽, 면사포, 흰 새틴 드레스, 따뜻한 아이보리 빛) · 웃는 얼굴. GPT Image 2 Edit(낮음 품질, 768×1344, 41크레딧). 같은 연출로 평상복 버전은 크레딧 충전 후 제작 예정 |
