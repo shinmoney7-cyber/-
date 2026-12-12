@@ -1,0 +1,587 @@
+<title>천지명리사주 카드뉴스</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="claude:search" content="천지명리사주 카드뉴스 50장. 현강선사 칠성할매 도화선녀 화련선녀 재명도사 5인의 역술가 소개와 사주팔자 기초 지식, 2026년 띠별 운세, 신청 방법이 담긴 인스타그램 카드뉴스 슬라이드쇼. 스와이프로 넘겨보는 카드뉴스 형식.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;600;700&family=Noto+Sans+KR:wght@400;500;700&display=swap">
+<style>
+/* === 단일 다크 테마 === */
+:root {
+  --bg:    #0d0a1a;
+  --bg2:   #130f24;
+  --gold:  #c9a84c;
+  --gold2: #e8c96a;
+  --txt:   #f0e8d4;
+  --txt2:  #9a8870;
+  --fire:  #e8534a;
+  --water: #7ba7d4;
+  --petal: #e88aab;
+  --flame: #e87843;
+  --wood:  #7abd8f;
+  color-scheme: dark;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+  background:var(--bg);
+  color:var(--txt);
+  font-family:'Noto Sans KR',sans-serif;
+  min-height:100%;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  padding-block:1.2rem;
+  padding-left:max(16px,env(safe-area-inset-left,0px));
+  padding-right:max(16px,env(safe-area-inset-right,0px));
+}
+.site-hd{
+  font-family:'Noto Serif KR',serif;
+  font-size:.78rem;
+  color:var(--gold);
+  letter-spacing:.15em;
+  margin-bottom:.8rem;
+  text-align:center;
+  opacity:.85;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:.45rem;
+}
+.site-hd svg{width:26px;height:26px;flex-shrink:0}
+/* 카드 브랜드 워터마크 */
+.cbrand{
+  position:absolute;
+  bottom:.45rem;right:.6rem;
+  display:flex;align-items:center;gap:.22rem;
+  font-size:.45rem;letter-spacing:.1em;
+  color:rgba(201,168,76,.42);
+  z-index:11;font-family:'Noto Serif KR',serif;
+  pointer-events:none;
+}
+.cbrand svg{width:11px;height:11px}
+.wrap{width:100%;max-width:520px}
+
+/* === 슬라이더 === */
+.slider{
+  display:flex;
+  overflow-x:auto;
+  scroll-snap-type:x mandatory;
+  scroll-behavior:smooth;
+  -webkit-overflow-scrolling:touch;
+  scrollbar-width:none;
+  border-radius:4px;
+  overflow-y:hidden;
+}
+.slider::-webkit-scrollbar{display:none}
+
+/* === 카드 === */
+.card{
+  scroll-snap-align:start;
+  flex:0 0 100%;
+  aspect-ratio:1/1;
+  position:relative;
+  overflow:hidden;
+  display:flex;
+  flex-direction:column;
+  background:var(--bg);
+}
+.card::before{
+  content:"";
+  position:absolute;inset:0;
+  background:
+    radial-gradient(ellipse at 20% 15%,rgba(201,168,76,.08) 0%,transparent 55%),
+    radial-gradient(ellipse at 80% 85%,rgba(201,168,76,.05) 0%,transparent 55%),
+    var(--bg);
+  z-index:0;
+}
+.card.fire::before{background:radial-gradient(ellipse at 30% 70%,rgba(232,83,74,.12) 0%,transparent 55%),radial-gradient(ellipse at 70% 25%,rgba(201,168,76,.07) 0%,transparent 50%),#100a0a}
+.card.water::before{background:radial-gradient(ellipse at 20% 20%,rgba(123,167,212,.12) 0%,transparent 55%),radial-gradient(ellipse at 80% 80%,rgba(201,168,76,.05) 0%,transparent 50%),#0a0f1a}
+.card.petal::before{background:radial-gradient(ellipse at 50% 40%,rgba(232,138,171,.12) 0%,transparent 55%),radial-gradient(ellipse at 20% 80%,rgba(201,168,76,.05) 0%,transparent 50%),#120a15}
+.card.flame::before{background:radial-gradient(ellipse at 60% 30%,rgba(232,120,67,.12) 0%,transparent 55%),radial-gradient(ellipse at 20% 80%,rgba(201,168,76,.05) 0%,transparent 50%),#120808}
+.card.wood::before{background:radial-gradient(ellipse at 20% 30%,rgba(122,189,143,.10) 0%,transparent 55%),radial-gradient(ellipse at 80% 70%,rgba(201,168,76,.05) 0%,transparent 50%),#080f0a}
+
+/* 카드 번호 */
+.cnum{
+  position:absolute;top:.8rem;right:.9rem;
+  font-size:.65rem;font-variant-numeric:tabular-nums;
+  color:var(--gold);letter-spacing:.04em;z-index:10;
+}
+.cnum .tot{opacity:.45}
+
+/* 태그 */
+.ctag{
+  position:absolute;top:.8rem;left:.9rem;
+  font-size:.55rem;letter-spacing:.18em;
+  color:var(--gold);border:1px solid rgba(201,168,76,.3);
+  padding:.2em .6em;z-index:10;
+}
+
+/* 비주얼 영역 */
+.cvis{
+  flex:1;display:flex;align-items:center;justify-content:center;
+  position:relative;z-index:1;
+  padding:1.5rem 1rem .5rem;
+}
+.vico{
+  font-size:clamp(4.5rem,18vw,9rem);
+  line-height:1;opacity:.7;
+  position:relative;z-index:2;
+  text-shadow:0 0 50px currentColor;
+  font-family:'Noto Serif KR',serif;
+  color:var(--gold);
+  transition:opacity .3s;
+}
+.card-img{
+  width:62%;max-width:230px;
+  aspect-ratio:1;border-radius:50%;
+  object-fit:cover;object-position:top center;
+  border:2px solid rgba(201,168,76,.35);
+  box-shadow:0 0 40px rgba(201,168,76,.18);
+}
+/* 카테고리 카드: 주제별 SVG 그래픽 배경 */
+.cvis-art{
+  position:absolute;inset:0;
+  display:flex;align-items:center;justify-content:center;
+  pointer-events:none;overflow:hidden;
+  z-index:0;
+}
+.cvis-art svg{
+  width:88%;height:88%;
+}
+/* 사진 배경 */
+.cvis-photo{
+  position:absolute;inset:0;
+  overflow:hidden;pointer-events:none;z-index:0;
+}
+.cvis-photo img{
+  width:100%;height:100%;
+  object-fit:cover;object-position:center;
+}
+.cvis-photo::after{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(to bottom,rgba(0,0,0,.38) 0%,rgba(0,0,0,.66) 100%);
+}
+.card.fire .vico{color:var(--fire)}
+.card.water .vico{color:var(--water)}
+.card.petal .vico{color:var(--petal)}
+.card.flame .vico{color:var(--flame)}
+.card.wood .vico{color:var(--wood)}
+.card.cvr .vico{
+  color:var(--gold);font-size:clamp(5rem,20vw,10rem);
+  animation:pulse 3s ease-in-out infinite;
+}
+@keyframes pulse{0%,100%{opacity:.7;transform:scale(1)}50%{opacity:1;transform:scale(1.06)}}
+
+/* 하단 텍스트 */
+.ctxt{
+  position:relative;z-index:1;
+  padding:.9rem 1.1rem .85rem;
+  background:linear-gradient(to top,rgba(13,10,26,.97) 0%,rgba(13,10,26,.72) 100%);
+}
+.card.fire .ctxt{background:linear-gradient(to top,rgba(16,10,10,.97) 0%,rgba(16,10,10,.72) 100%)}
+.card.water .ctxt{background:linear-gradient(to top,rgba(10,15,26,.97) 0%,rgba(10,15,26,.72) 100%)}
+.card.petal .ctxt{background:linear-gradient(to top,rgba(18,10,21,.97) 0%,rgba(18,10,21,.72) 100%)}
+.card.flame .ctxt{background:linear-gradient(to top,rgba(18,8,8,.97) 0%,rgba(18,8,8,.72) 100%)}
+.card.wood .ctxt{background:linear-gradient(to top,rgba(8,15,10,.97) 0%,rgba(8,15,10,.72) 100%)}
+
+.ctitle{
+  font-family:'Noto Serif KR',serif;
+  font-size:clamp(1.1rem,3.8vw,1.6rem);
+  color:var(--gold2);
+  text-wrap:balance;line-height:1.3;
+  margin-bottom:.2rem;
+}
+.card.fire .ctitle{color:#f07a74}
+.card.water .ctitle{color:#9ec5e8}
+.card.petal .ctitle{color:#f0a8c0}
+.card.flame .ctitle{color:#f0a080}
+.card.wood .ctitle{color:#9ed4b0}
+
+.csub{font-size:.65rem;color:var(--txt2);letter-spacing:.08em;margin-bottom:.35rem}
+.cbody{font-size:clamp(.72rem,2.4vw,.82rem);line-height:1.65;color:var(--txt);opacity:.9}
+.cfoot{margin-top:.4rem;font-size:.6rem;color:var(--gold);letter-spacing:.08em;opacity:.75}
+.card.fire .cfoot{color:var(--fire)}
+.card.water .cfoot{color:var(--water)}
+.card.petal .cfoot{color:var(--petal)}
+.card.flame .cfoot{color:var(--flame)}
+.card.wood .cfoot{color:var(--wood)}
+
+/* 구분선 */
+.cdivider{
+  width:2rem;height:1px;
+  background:linear-gradient(to right,transparent,var(--gold),transparent);
+  margin:.35rem 0;opacity:.5;
+}
+
+/* === 컨트롤 === */
+.controls{
+  display:flex;align-items:center;gap:1.2rem;
+  margin-top:.8rem;justify-content:center;
+}
+.cbtn{
+  background:rgba(201,168,76,.1);
+  border:1px solid rgba(201,168,76,.3);
+  color:var(--gold);
+  width:2.4rem;height:2.4rem;border-radius:50%;
+  font-size:1.1rem;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;
+  transition:background .2s;
+}
+.cbtn:hover{background:rgba(201,168,76,.2)}
+.cbtn:disabled{opacity:.3;cursor:not-allowed}
+.ctr{font-size:.82rem;color:var(--gold);font-variant-numeric:tabular-nums;min-width:3.5rem;text-align:center}
+
+/* 도트 */
+.dots{
+  display:flex;gap:.3rem;flex-wrap:wrap;
+  justify-content:center;margin-top:.5rem;
+  max-width:520px;
+}
+.dot{width:4px;height:4px;border-radius:50%;background:rgba(201,168,76,.22);cursor:pointer;transition:background .2s,transform .2s}
+.dot.on{background:var(--gold);transform:scale(1.4)}
+
+.hint{margin-top:.4rem;font-size:.6rem;color:var(--txt2);opacity:.5;text-align:center}
+
+@media(prefers-reduced-motion:reduce){
+  .card.cvr .vico{animation:none}
+  .slider{scroll-behavior:auto}
+}
+</style>
+
+<div class="site-hd"><svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg" fill="none" aria-hidden="true"><circle cx="24" cy="24" r="21" stroke="#c9a84c" stroke-width="1.2" fill="rgba(201,168,76,.05)"/><circle cx="24" cy="3" r="1.1" fill="#c9a84c" opacity=".5"/><circle cx="38.8" cy="9.2" r="1.1" fill="#c9a84c" opacity=".5"/><circle cx="45" cy="24" r="1.1" fill="#c9a84c" opacity=".5"/><circle cx="38.8" cy="38.8" r="1.1" fill="#c9a84c" opacity=".5"/><circle cx="24" cy="45" r="1.1" fill="#c9a84c" opacity=".5"/><circle cx="9.2" cy="38.8" r="1.1" fill="#c9a84c" opacity=".5"/><circle cx="3" cy="24" r="1.1" fill="#c9a84c" opacity=".5"/><circle cx="9.2" cy="9.2" r="1.1" fill="#c9a84c" opacity=".5"/><path d="M24,11 A13,13 0 0,1 24,37 A6.5,6.5 0 0,1 24,24 A6.5,6.5 0 0,0 24,11Z" fill="#c9a84c"/><circle cx="24" cy="17.5" r="3.2" fill="#0d0a1a"/><circle cx="24" cy="30.5" r="3.2" fill="#c9a84c"/></svg><span>天地命理四柱 · 천지명리사주</span></div>
+<div class="wrap">
+  <div class="slider" id="sl"></div>
+  <div class="controls">
+    <button class="cbtn" id="prev" disabled>&#8249;</button>
+    <div class="ctr" id="ctr">1 / 50</div>
+    <button class="cbtn" id="next">&#8250;</button>
+  </div>
+  <div class="dots" id="dots"></div>
+  <div class="hint">← 스와이프 또는 버튼으로 넘기세요 →</div>
+</div>
+
+<script>
+const C=[
+// 1 표지
+{cl:"cvr",tag:"CHANNEL",v:"☯",title:"천지명리사주",sub:"天地命理四柱",
+ body:"당신의 운명에 새겨진\n별들의 언어를 읽어드립니다",
+ foot:"현강선사 · 칠성할매 · 도화선녀 · 화련선녀 · 재명도사"},
+// 2 현강선사 소개
+{cl:"fire",tag:"現降仙師 01",v:"仙",img:"img-jaemul.png",title:"현강선사",sub:"20년 임상 경력의 대역술사",
+ body:"불(火)의 오행으로 태어난 천재 역술가\n취업 · 시험 · 승진 · 이직의 단골 역술가\n1만 건+ 상담으로 쌓은 실전 내공",
+ foot:"전문 분야 : 취업운 · 시험운 · 직장운 · 사업진출"},
+// 3
+{cl:"fire",tag:"現降仙師 02",v:"🔥",bg:"fire_job",title:"취업 · 시험운",sub:"합격을 부르는 사주 분석",
+ body:"면접 날짜 잡기 전에 꼭 보세요\n내 사주에 취업 운이 언제 오는지\n오행과 용신으로 정확히 짚어냅니다",
+ foot:"취업 대기자 합격률 78% · 시험 1차 통과율 82%"},
+// 4
+{cl:"fire",tag:"現降仙師 03",v:"🏠",bg:"fire_house",title:"이사 · 개업운",sub:"새 출발을 앞둔 당신에게",
+ body:"방향이 맞아야 운이 열립니다\n이사 방향 · 날짜 · 개업일 택일\n수십 년 노하우로 성공 방위 계산",
+ foot:"개업 택일 고객 중 83%가 첫 해 흑자 전환"},
+// 5
+{cl:"fire",tag:"現降仙師 04",v:"五",bg:"fire_wuxing",title:"오행용신 분석",sub:"당신에게 맞는 색 · 방향 · 음식",
+ body:"木火土金水 중 내 사주에\n부족한 오행이 무엇인지 찾아\n일상 속 맞춤 개운법을 처방해 드립니다",
+ foot:"용신색 의상 · 용신 방위 취침 · 용신 음식"},
+// 6
+{cl:"fire",tag:"現降仙師 후기",v:"💬",bg:"review",title:'"귀신같이 맞췄어요"',sub:"고객 후기",
+ body:'"면접 날짜 잡기 전 현강선사님께\n상담받았는데 그 날 바로 최종 합격!\n10년 묵은 취업 고민이 풀렸어요"',
+ foot:"★★★★★ · 30대 직장인 김○○ 님"},
+// 7 칠성할매 소개
+{cl:"water",tag:"七星할매 01",v:"七",img:"img-halme-hanbok.png",title:"칠성할매",sub:"40년 경력 · 하늘의 별자리로 보는 운명",
+ body:"칠성(七星)의 기운을 받은 무속 역술가\n자녀 · 부동산 · 삼재 전문\n어머니 같은 따뜻한 상담",
+ foot:"전문 분야 : 자녀운 · 부동산운 · 삼재풀이 · 개운법"},
+// 8
+{cl:"water",tag:"七星할매 02",v:"👶",bg:"water_child",title:"자녀 · 출산운",sub:"아이를 품은 사주 풀이",
+ body:"자녀 계획이 있으신가요?\n내 사주에 자녀별이 몇 개인지\n출산 길일과 태교 방향도 알려드려요",
+ foot:"불임 상담 → 자녀 출산 성공 사례 다수 보유"},
+// 9
+{cl:"water",tag:"七星할매 03",v:"🏘",bg:"water_prop",title:"부동산 · 이사운",sub:"집이 복을 부르는 방법",
+ body:"집을 살 때 사주를 봐야 하는 이유\n매수 · 매도 타이밍과 좋은 방향\n전세 · 매매 최적 시기를 짚어드립니다",
+ foot:"부동산 타이밍 상담 고객 90%+ 만족"},
+// 10
+{cl:"water",tag:"七星할매 04",v:"🌊",bg:"water_wave",title:"삼재풀이 · 개운법",sub:"막힌 운을 여는 비법",
+ body:"삼재(三災)에 걸렸다면 꼭 보세요\n들삼재 · 묵삼재 · 날삼재 구분\n나만의 맞춤 개운법을 처방합니다",
+ foot:"삼재 기간 사업 · 건강 · 이사 등 위험 행동 방지"},
+// 11
+{cl:"water",tag:"七星할매 후기",v:"💬",bg:"review",title:'"쌍둥이를 낳았어요"',sub:"고객 후기",
+ body:'"10년째 아이가 없어 걱정했는데\n칠성할매님 상담 후 개운법 실천하고\n이듬해 쌍둥이를 낳았어요!"',
+ foot:"★★★★★ · 40대 주부 박○○ 님"},
+// 12 도화선녀 소개
+{cl:"petal",tag:"桃花仙女 01",v:"花",img:"img-dohwa-updo.png",title:"도화선녀",sub:"연애 전문 여술사",
+ body:"도화(桃花)의 기운으로 사랑을 읽는 역술사\n연애 · 짝사랑 · 도화살 전문\n공감 100% 솔직 상담",
+ foot:"전문 분야 : 연애운 · 짝사랑 · 도화살 · 외모운"},
+// 13
+{cl:"petal",tag:"桃花仙女 02",v:"💕",bg:"petal_love",title:"연애 · 이별운",sub:"그 사람 마음을 읽어드릴게요",
+ body:"그 사람이 나를 좋아하는지 궁금하세요?\n연애 시작 타이밍과 고백 길일\n이별 후 재결합 가능성까지",
+ foot:"연애 성공 고객 후기 2천 건+ · 적중률 90%대"},
+// 14
+{cl:"petal",tag:"桃花仙女 03",v:"🌸",bg:"petal_dohwa",title:"도화살 완전 분석",sub:"내 사주의 매력 코드",
+ body:"도화살이 나쁜 살(煞)이라고요? 천만에요\n활용하면 최강의 매력 무기!\n내 도화살 위치와 활용법을 알려드려요",
+ foot:"도화살 = 인기 · 이성운 · 예술감각의 별"},
+// 15
+{cl:"petal",tag:"桃花仙女 04",v:"🔮",bg:"petal_soul",title:"소울메이트 사주",sub:"운명의 짝을 찾는 법",
+ body:"어떤 사주를 가진 사람이 나의 짝인가?\n상생하는 오행의 배우자 조건\n피해야 할 궁합 타입도 알려드려요",
+ foot:"궁합 상담 후 6개월 내 연인 생긴 케이스 68%"},
+// 16
+{cl:"petal",tag:"桃花仙女 후기",v:"💬",bg:"review",title:'"3년 짝사랑 성공했어요"',sub:"고객 후기",
+ body:'"3년 동안 고백도 못하고 있었는데\n도화선녀님이 고백 날짜 잡아주셔서\n지금은 행복하게 사귀고 있어요!"',
+ foot:"★★★★★ · 20대 대학생 이○○ 님"},
+// 17 화련선녀 소개
+{cl:"flame",tag:"火蓮仙女 01",v:"煉",img:"img-hwaryeon.png",title:"화련선녀",sub:"궁합 · 결혼 전문 역술사",
+ body:"불꽃처럼 타오르는 인연을 읽는 역술사\n궁합 · 결혼 · 전생인연 전문\n깊이 있는 직관 상담",
+ foot:"전문 분야 : 궁합 · 결혼 시기 · 전생인연 · 부부운"},
+// 18
+{cl:"flame",tag:"火蓮仙女 02",v:"💞",bg:"flame_match",title:"궁합 완전 분석",sub:"우리 사주, 얼마나 잘 맞을까?",
+ body:"성격 궁합 · 오행 궁합 · 나이 궁합 · 띠 궁합\n4가지 궁합을 종합해서 분석\n장단점과 보완법까지 상세히",
+ foot:"궁합 상담 고객 중 86%가 결혼 · 교제 성사"},
+// 19
+{cl:"flame",tag:"火蓮仙女 03",v:"💍",bg:"flame_wed",title:"결혼 시기와 길일",sub:"운명의 날을 잡아드립니다",
+ body:"내 사주에 결혼별이 언제 오는지\n결혼식 날짜 택일(擇日)\n상대방 사주와 비교해 최적 시기 계산",
+ foot:"결혼 택일 고객 중 95%가 결혼 1년내 임신"},
+// 20
+{cl:"flame",tag:"火蓮仙女 04",v:"🌌",bg:"flame_past",title:"전생인연 · 연분",sub:"우리는 왜 만났을까",
+ body:"전생에서 맺어진 인연의 실타래\n숙명적 만남과 까르마 인연\n이 사람과의 전생 관계를 풀어드려요",
+ foot:"전생 인연 분석으로 현재 관계 이해 도움"},
+// 21
+{cl:"flame",tag:"火蓮仙女 후기",v:"💬",bg:"review",title:'"결혼 택일 덕분에 임신했어요"',sub:"고객 후기",
+ body:'"결혼식 날짜를 화련선녀님께 받아\n정확히 그 날 올리고\n6개월 만에 임신 소식이 왔어요!"',
+ foot:"★★★★★ · 30대 신혼부부 최○○ 님"},
+// 22 재명도사 소개
+{cl:"wood",tag:"財命道師 01",v:"命",img:"img-hwangdo.png",title:"재명도사",sub:"신년운세 · 대운 전문 역술사",
+ body:"재물과 운명을 꿰뚫는 경험 30년 도사\n신년운세 · 월별운세 · 사업운 전문\n숫자로 증명하는 적중 역술",
+ foot:"전문 분야 : 신년운세 · 사업운 · 재물운 · 대운 분석"},
+// 23
+{cl:"wood",tag:"財命道師 02",v:"🗓",bg:"wood_year",title:"신년운세",sub:"2026년 한 해를 준비하세요",
+ body:"새해 시작 전에 꼭 확인해야 할 것들\n월별 길흉 타이밍과 주의 사항\n한 해를 성공으로 이끄는 전략 수립",
+ foot:"신년운세 상담 2만 건+ · 매년 1월 대기 행렬"},
+// 24
+{cl:"wood",tag:"財命道師 03",v:"📅",bg:"wood_month",title:"월별 운세 로드맵",sub:"12달을 미리 계획하세요",
+ body:"1월부터 12월까지 운의 흐름 분석\n재물이 들어오는 달과 나가는 달\n중요 결정 · 투자 · 계약 최적 타이밍",
+ foot:"월별 로드맵 고객 중 79%가 목표 달성 성공"},
+// 25
+{cl:"wood",tag:"財命道師 04",v:"💰",bg:"wood_biz",title:"사업운 · 재물운",sub:"돈의 흐름이 보입니다",
+ body:"내 사주에 재물별이 언제 오는지\n창업 · 투자 · 부업 최적 타이밍\n사업 파트너 궁합까지 분석",
+ foot:"사업 타이밍 상담 고객 중 82%가 1년 내 성과"},
+// 26
+{cl:"wood",tag:"財命道師 후기",v:"💬",bg:"review",title:'"투자 타이밍 정확히 맞았어요"',sub:"고객 후기",
+ body:'"재명도사님이 알려준 타이밍에만\n투자했더니 3년 만에 2억을 벌었어요\n이제는 무조건 먼저 상담합니다"',
+ foot:"★★★★★ · 40대 사업가 강○○ 님"},
+// 27 사주 기초
+{cl:"",tag:"사주 기초 01",v:"八",title:"사주팔자란?",sub:"四柱八字의 의미",
+ body:"사주(四柱) = 태어난 연·월·일·시 4개의 기둥\n팔자(八字) = 각 기둥마다 2글자, 총 8글자\n이 8글자 안에 당신의 운명이 담겨 있어요",
+ foot:"사주 = 타고난 운명의 설계도"},
+// 28
+{cl:"",tag:"사주 기초 02",v:"干",title:"천간과 지지",sub:"天干地支 기초",
+ body:"천간(天干) 10개\n甲乙丙丁戊己庚辛壬癸\n지지(地支) 12개\n子丑寅卯辰巳午未申酉戌亥\n이 조합으로 만들어지는 60갑자(六十甲子)",
+ foot:"2026년 = 丙午년 (병오년) · 말띠 해"},
+// 29
+{cl:"",tag:"사주 기초 03",v:"五",title:"오행의 세계",sub:"木火土金水 五行",
+ body:"木 : 성장·창의·봄 → 동쪽·파란색\n火 : 열정·명예·여름 → 남쪽·빨간색\n土 : 중심·신용·중앙 → 황색\n金 : 결단·수확·가을 → 서쪽·흰색\n水 : 지혜·소통·겨울 → 북쪽·검은색",
+ foot:"오행 비율로 성격과 적성을 알 수 있어요"},
+// 30
+{cl:"",tag:"사주 기초 04",v:"用",title:"용신이란?",sub:"用神 - 나를 돕는 오행",
+ body:"오행의 균형에서 내가 필요한 기운\n용신(用神) = 내 사주를 보완하는 오행\n용신색 · 방위 · 직업으로 개운 가능",
+ foot:"용신을 알면 행운을 직접 만들 수 있어요"},
+// 31
+{cl:"",tag:"사주 기초 05",v:"大",title:"대운이란?",sub:"大運 - 10년마다 바뀌는 큰 흐름",
+ body:"10년 단위로 바뀌는 운의 큰 흐름\n20대 · 30대 · 40대 … 각 시기의 테마\n나에게 좋은 대운이 언제 오는지 확인",
+ foot:"대운이 좋으면 작은 노력도 큰 결과를 냅니다"},
+// 32
+{cl:"",tag:"사주 기초 06",v:"歲",title:"세운이란?",sub:"歲運 - 해마다 바뀌는 1년 운",
+ body:"매년 바뀌는 1년 단위의 운세\n세운(歲運) = 올해의 운세\n대운 위에 세운이 겹쳐서 길흉이 결정",
+ foot:"세운이 나빠도 대운이 좋으면 버틸 수 있어요"},
+// 33 2026 운세
+{cl:"",tag:"2026 운세 01",v:"午",title:"2026 병오년이란?",sub:"丙午年 · 붉은 말의 해",
+ body:"丙(병) = 하늘의 불(태양)\n午(오) = 말 · 불의 에너지\n불기운이 넘치는 2026년!\n열정 · 속도 · 변화가 키워드",
+ foot:"급격한 변화와 기회가 많은 해"},
+// 34
+{cl:"",tag:"2026 띠별 운세 01",v:"🐭🐮🐯",title:"쥐 · 소 · 호랑이",sub:"2026년 운세 전망",
+ body:"🐭 쥐 (子) : 재물운 상승 · 투자 기회 ⬆\n🐮 소 (丑) : 안정 추구 · 급변 주의 ⚠\n🐯 호랑이(寅) : 사업·취업 도전 최고 ⬆",
+ foot:"자세한 분석은 천지명리사주 상담으로"},
+// 35
+{cl:"",tag:"2026 띠별 운세 02",v:"🐰🐲🐍",title:"토끼 · 용 · 뱀",sub:"2026년 운세 전망",
+ body:"🐰 토끼(卯) : 연애·결혼 운 대길 ⬆⬆\n🐲 용  (辰) : 직장·명예 도약 기회 ⬆\n🐍 뱀  (巳) : 재물 집중 · 건강 주의 ⚠",
+ foot:"자세한 분석은 천지명리사주 상담으로"},
+// 36
+{cl:"",tag:"2026 띠별 운세 03",v:"🐴🐑🐒",title:"말 · 양 · 원숭이",sub:"2026년 운세 전망",
+ body:"🐴 말  (午) : 삼재 주의 · 준비 집중 ⚠\n🐑 양  (未) : 인간관계·인맥 확장 ⬆\n🐒 원숭이(申): 변화와 도전의 해 ⬆",
+ foot:"자세한 분석은 천지명리사주 상담으로"},
+// 37
+{cl:"",tag:"2026 띠별 운세 04",v:"🐓🐕🐗",title:"닭 · 개 · 돼지",sub:"2026년 운세 전망",
+ body:"🐓 닭  (酉) : 직장·승진 기회 도래 ⬆\n🐕 개  (戌) : 연애·가족 운 활발 ⬆\n🐗 돼지(亥) : 재물 증식 · 투자 주의 ⚠",
+ foot:"자세한 분석은 천지명리사주 상담으로"},
+// 38 Q&A
+{cl:"",tag:"Q & A 01",v:"？",title:"운명은 바꿀 수 있나요?",sub:"가장 많이 묻는 질문",
+ body:"사주는 타고난 기운의 지도\n어떤 길이 있는지 알려주는 나침반\n아는 것만으로도 준비할 수 있어요\n운명은 충분히 바꿀 수 있습니다!",
+ foot:"知己知彼 百戰不殆 · 나를 알면 이길 수 있다"},
+// 39
+{cl:"",tag:"Q & A 02",v:"🔮",title:"사주 vs 타로 차이는?",sub:"자주 묻는 질문",
+ body:"사주 : 태어난 시간의 기운 분석\n수천 년 역학 이론 기반 · 체계적\n타로 : 현재 에너지와 직관 중심\n사주가 장기 계획, 타로가 단기 직관",
+ foot:"천지명리사주는 사주 기반 종합 운세 상담"},
+// 40
+{cl:"",tag:"Q & A 03",v:"📱",title:"비대면 상담도 맞나요?",sub:"자주 묻는 질문",
+ body:"사주는 태어난 날짜·시간으로 보는 것\n얼굴 보지 않아도 100% 정확합니다\n카카오톡·전화 모두 현장과 동일한 결과",
+ foot:"비대면 상담 고객 만족도 95% · 24시간 가능"},
+// 41
+{cl:"",tag:"Q & A 04",v:"🕰",title:"몇 살에 사주를 봐야 할까요?",sub:"자주 묻는 질문",
+ body:"인생의 큰 결정 앞에 보면 가장 좋아요\n✦ 취업 · 이직  ✦ 결혼 · 이사\n✦ 창업 · 투자  ✦ 삼재 · 대운 전환기",
+ foot:"나이 불문 · 20~60대 고루 상담 가능"},
+// 42
+{cl:"",tag:"Q & A 05",v:"🌠",title:"사주로 무엇을 알 수 있나요?",sub:"자주 묻는 질문",
+ body:"성격·적성·재능 / 취업·직업 운\n연애·결혼·이별 / 부동산·재물 운\n건강·수명·개운법 / 가족 관계",
+ foot:"인생의 모든 분야를 사주로 볼 수 있어요"},
+// 43
+{cl:"",tag:"Q & A 06",v:"❓",title:"생시를 모르면 어떡하나요?",sub:"자주 묻는 질문",
+ body:"태어난 시간을 모르는 경우도 있어요\n대략적인 시간대만 알아도 가능\n부모님께 여쭤보거나 출생신고서 확인\n모르면 모른다고 말씀해 주세요",
+ foot:"출생 시간 불명도 70% 이상 분석 가능"},
+// 44 신청 안내
+{cl:"",tag:"신청 안내 01",v:"📋",title:"상담 종류 안내",sub:"어떤 상담이 필요하신가요?",
+ body:"✦ 종합운세 : 전반적인 운세 분석\n✦ 연애·궁합 : 연애운과 궁합 집중\n✦ 취업·사업 : 직장·창업 타이밍\n✦ 신년운세 : 한 해 운세 로드맵",
+ foot:"상담 선생님 선택 → 신청서 작성 → 상담 완료"},
+// 45
+{cl:"",tag:"신청 안내 02",v:"✏",title:"신청 방법 3단계",sub:"간단하게 신청하세요",
+ body:"1️⃣ 웹사이트에서 선생님 선택\n2️⃣ 신청서 작성 (이름·생년월일·시간)\n3️⃣ 카카오톡으로 결과 받기",
+ foot:"24시간 이내 답변 · 카카오톡 채널 비대면"},
+// 46
+{cl:"",tag:"신청 안내 03",v:"📝",title:"사주 상담 준비물",sub:"이것만 알면 준비 완료!",
+ body:"✦ 태어난 날짜 (년 · 월 · 일)\n✦ 태어난 시간 (모르면 대략 OK)\n✦ 태어난 도시 (서울·부산 등)\n✦ 현재 거주 도시",
+ foot:"출생 시간 모르면 → 부모님께 전화해보세요"},
+// 47
+{cl:"",tag:"신청 안내 04",v:"⏰",title:"상담 소요 시간 · 방법",sub:"빠르고 편하게!",
+ body:"📱 카카오톡 채널 비대면 상담\n⏱ 보통 24시간 이내 답변\n📄 텍스트·PDF 형식으로 전달\n🌙 새벽·주말도 운영",
+ foot:"급한 상담은 메시지에 '긴급' 표시"},
+// 48 가격
+{cl:"",tag:"가격 안내",v:"💎",title:"상담 가격표",sub:"합리적인 가격으로 운명을 여세요",
+ body:"현강선사   34,800원\n칠성할매   29,800원\n도화선녀   24,800원\n화련선녀   29,800원\n재명도사   34,800원",
+ foot:"추가 비용 없음 · 카드·계좌이체 가능"},
+// 49
+{cl:"",tag:"특별 혜택",v:"🎁",title:"첫 상담 특별 할인",sub:"신규 고객 혜택",
+ body:"✦ 첫 상담 10% 할인 쿠폰\n✦ 2회 이상 연속 상담 추가 할인\n✦ 지인 소개 시 소개자·피소개자\n각각 5천원 적립",
+ foot:"할인 쿠폰 → 신청서 작성 시 자동 적용"},
+// 50 CTA
+{cl:"cvr",tag:"CTA",v:"✦",title:"지금 바로 시작하세요",sub:"운명을 아는 자가 운명을 만든다",
+ body:"5인의 역술가가 기다리고 있어요\n나의 2026년을 미리 준비해보세요\n첫 상담 10% 할인 중!",
+ foot:"천지명리사주 · 비대면 상담 24시간 운영"},
+];
+
+const sl=document.getElementById('sl');
+const ctr=document.getElementById('ctr');
+const prev=document.getElementById('prev');
+const next=document.getElementById('next');
+const dotsWrap=document.getElementById('dots');
+const PHOTO_BG={
+  fire_job:"https://images.unsplash.com/photo-1486312338219-ce68d2c6f44d?w=600&q=80",
+  fire_house:"https://images.unsplash.com/photo-1560518883-ce09059eeffa?w=600&q=80",
+  fire_wuxing:"https://images.unsplash.com/photo-1544427920-c49ccfb85579?w=600&q=80",
+  review:"https://images.unsplash.com/photo-1557804506-669a67965ba0?w=600&q=80",
+  water_child:"https://images.unsplash.com/photo-1491013516836-7db643ee125a?w=600&q=80",
+  water_prop:"https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?w=600&q=80",
+  water_wave:"https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=600&q=80",
+  petal_love:"https://images.unsplash.com/photo-1518199266791-5375a83190b7?w=600&q=80",
+  petal_dohwa:"https://images.unsplash.com/photo-1522383225653-9b3c3dba9e8f?w=600&q=80",
+  petal_soul:"https://images.unsplash.com/photo-1419242902214-272b3f66ee7a?w=600&q=80",
+  flame_match:"https://images.unsplash.com/photo-1529333166437-7750a6dd5a70?w=600&q=80",
+  flame_wed:"https://images.unsplash.com/photo-1511285560929-80b456fea0bc?w=600&q=80",
+  flame_past:"https://images.unsplash.com/photo-1465101162946-4377e57745c3?w=600&q=80",
+  wood_year:"https://images.unsplash.com/photo-1467810563316-b1af6afde7af?w=600&q=80",
+  wood_month:"https://images.unsplash.com/photo-1446941303997-4e8e3a2c3b5a?w=600&q=80",
+  wood_biz:"https://images.unsplash.com/photo-1554224155-6726b3ff858f?w=600&q=80",
+  "사주 기초 01":"https://images.unsplash.com/photo-1544427920-c49ccfb85579?w=600&q=80",
+  "사주 기초 02":"https://images.unsplash.com/photo-1510832842230-87253f48d74b?w=600&q=80",
+  "사주 기초 03":"https://images.unsplash.com/photo-1419242902214-272b3f66ee7a?w=600&q=80",
+  "사주 기초 04":"https://images.unsplash.com/photo-1465101162946-4377e57745c3?w=600&q=80",
+  "사주 기초 05":"https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=600&q=80",
+  "사주 기초 06":"https://images.unsplash.com/photo-1446941303997-4e8e3a2c3b5a?w=600&q=80",
+  "2026 운세 01":"https://images.unsplash.com/photo-1467810563316-b1af6afde7af?w=600&q=80",
+  "2026 띠별 운세 01":"https://images.unsplash.com/photo-1544427920-c49ccfb85579?w=600&q=80",
+  "2026 띠별 운세 02":"https://images.unsplash.com/photo-1419242902214-272b3f66ee7a?w=600&q=80",
+  "2026 띠별 운세 03":"https://images.unsplash.com/photo-1465101162946-4377e57745c3?w=600&q=80",
+  "2026 띠별 운세 04":"https://images.unsplash.com/photo-1510832842230-87253f48d74b?w=600&q=80",
+  "Q & A 01":"https://images.unsplash.com/photo-1573496799652-408c2ac9fe98?w=600&q=80",
+  "Q & A 02":"https://images.unsplash.com/photo-1419242902214-272b3f66ee7a?w=600&q=80",
+  "Q & A 03":"https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?w=600&q=80",
+  "Q & A 04":"https://images.unsplash.com/photo-1573496799652-408c2ac9fe98?w=600&q=80",
+  "Q & A 05":"https://images.unsplash.com/photo-1465101162946-4377e57745c3?w=600&q=80",
+  "Q & A 06":"https://images.unsplash.com/photo-1486312338219-ce68d2c6f44d?w=600&q=80",
+  "신청 안내 01":"https://images.unsplash.com/photo-1557804506-669a67965ba0?w=600&q=80",
+  "신청 안내 02":"https://images.unsplash.com/photo-1486312338219-ce68d2c6f44d?w=600&q=80",
+  "신청 안내 03":"https://images.unsplash.com/photo-1544427920-c49ccfb85579?w=600&q=80",
+  "신청 안내 04":"https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?w=600&q=80",
+  "가격 안내":"https://images.unsplash.com/photo-1554224155-6726b3ff858f?w=600&q=80",
+  "특별 혜택":"https://images.unsplash.com/photo-1549465220-1a8b9238cd48?w=600&q=80"
+};
+const BG={
+  fire_job:'<svg viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="60" y="38" width="80" height="132" fill="#e8534a" opacity=".3"/><rect x="70" y="20" width="60" height="20" fill="#e8534a" opacity=".35"/><rect x="80" y="6" width="40" height="16" fill="#e8534a" opacity=".25"/><rect x="68" y="50" width="14" height="14" fill="#c9a84c" opacity=".8"/><rect x="88" y="50" width="14" height="14" fill="#c9a84c" opacity=".55"/><rect x="108" y="50" width="14" height="14" fill="#c9a84c" opacity=".35"/><rect x="68" y="72" width="14" height="14" fill="#c9a84c" opacity=".35"/><rect x="88" y="72" width="14" height="14" fill="#c9a84c" opacity=".8"/><rect x="108" y="72" width="14" height="14" fill="#c9a84c" opacity=".6"/><rect x="68" y="94" width="14" height="14" fill="#c9a84c" opacity=".6"/><rect x="88" y="94" width="14" height="14" fill="#c9a84c" opacity=".35"/><rect x="108" y="94" width="14" height="14" fill="#c9a84c" opacity=".8"/><rect x="68" y="116" width="14" height="14" fill="#c9a84c" opacity=".3"/><rect x="88" y="116" width="14" height="14" fill="#c9a84c" opacity=".6"/><rect x="108" y="116" width="14" height="14" fill="#c9a84c" opacity=".5"/><rect x="82" y="142" width="36" height="28" fill="#e8534a" opacity=".5"/><circle cx="28" cy="36" r="5" fill="#c9a84c" opacity=".5"/><circle cx="172" cy="52" r="3" fill="#c9a84c" opacity=".4"/></svg>',
+  fire_house:'<svg viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="100" cy="38" r="20" fill="#c9a84c" opacity=".22"/><line x1="100" y1="14" x2="100" y2="8" stroke="#c9a84c" stroke-width="2.5" opacity=".5"/><line x1="118" y1="20" x2="123" y2="15" stroke="#c9a84c" stroke-width="2.5" opacity=".5"/><line x1="82" y1="20" x2="77" y2="15" stroke="#c9a84c" stroke-width="2.5" opacity=".5"/><line x1="124" y1="38" x2="130" y2="38" stroke="#c9a84c" stroke-width="2.5" opacity=".5"/><line x1="76" y1="38" x2="70" y2="38" stroke="#c9a84c" stroke-width="2.5" opacity=".5"/><polygon points="100,78 165,124 35,124" fill="#e8534a" opacity=".48"/><rect x="42" y="121" width="116" height="68" fill="#e8534a" opacity=".35"/><rect x="55" y="130" width="28" height="26" fill="#c9a84c" opacity=".28"/><rect x="117" y="130" width="28" height="26" fill="#c9a84c" opacity=".28"/><rect x="84" y="142" width="32" height="47" fill="#e8534a" opacity=".6"/><circle cx="97" cy="167" r="3" fill="#c9a84c" opacity=".8"/></svg>',
+  fire_wuxing:'<svg viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg"><polygon points="100,22 170,75 144,158 56,158 30,75" fill="none" stroke="#c9a84c" stroke-width="1" opacity=".3"/><circle cx="100" cy="30" r="18" fill="#7abd8f" opacity=".6"/><circle cx="162" cy="78" r="18" fill="#e8534a" opacity=".6"/><circle cx="138" cy="155" r="18" fill="#c9a84c" opacity=".55"/><circle cx="62" cy="155" r="18" fill="#999" opacity=".45"/><circle cx="38" cy="78" r="18" fill="#7ba7d4" opacity=".6"/><text x="93" y="37" fill="white" font-size="12" opacity=".9">木</text><text x="155" y="85" fill="white" font-size="12" opacity=".9">火</text><text x="131" y="162" fill="white" font-size="12" opacity=".9">土</text><text x="55" y="162" fill="white" font-size="12" opacity=".9">金</text><text x="31" y="85" fill="white" font-size="12" opacity=".9">水</text><circle cx="100" cy="102" r="14" fill="#e8534a" opacity=".35"/><text x="94" y="108" fill="white" font-size="12" opacity=".9">用</text></svg>',
+  review:'<svg viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="18" y="18" width="164" height="122" rx="14" fill="#c9a84c" opacity=".1" stroke="#c9a84c" stroke-width="1" /><polygon points="50,140 56,140 48,160" fill="#c9a84c" opacity=".1"/><text x="22" y="68" fill="#c9a84c" font-size="48" opacity=".18">"</text><rect x="40" y="72" width="110" height="4" rx="2" fill="#c9a84c" opacity=".25"/><rect x="40" y="83" width="88" height="4" rx="2" fill="#c9a84c" opacity=".18"/><rect x="40" y="94" width="98" height="4" rx="2" fill="#c9a84c" opacity=".18"/><text x="22" y="122" fill="#c9a84c" font-size="28" opacity=".75">★★★★★</text><rect x="58" y="166" width="84" height="18" rx="9" fill="#c9a84c" opacity=".12"/><text x="70" y="179" fill="#c9a84c" font-size="10" opacity=".5">고객 후기</text></svg>',
+  water_child:'<svg viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="100" cy="90" r="62" fill="#7ba7d4" opacity=".18"/><circle cx="130" cy="78" r="50" fill="#0a0f1a" opacity=".88"/><circle cx="50" cy="45" r="4" fill="#c9a84c" opacity=".8"/><circle cx="162" cy="38" r="3" fill="#c9a84c" opacity=".6"/><circle cx="30" cy="128" r="2.5" fill="#c9a84c" opacity=".5"/><circle cx="170" cy="128" r="3" fill="#c9a84c" opacity=".7"/><circle cx="58" cy="58" r="2.5" fill="#c9a84c" opacity=".7"/><circle cx="68" cy="50" r="2" fill="#c9a84c" opacity=".6"/><circle cx="80" cy="46" r="2.5" fill="#c9a84c" opacity=".8"/><circle cx="92" cy="50" r="2" fill="#c9a84c" opacity=".6"/><circle cx="102" cy="58" r="2" fill="#c9a84c" opacity=".6"/><circle cx="110" cy="68" r="2.5" fill="#c9a84c" opacity=".7"/><circle cx="115" cy="80" r="2" fill="#c9a84c" opacity=".5"/><circle cx="82" cy="28" r="2" fill="#7ba7d4" opacity=".6"/><text x="140" y="185" fill="#7ba7d4" opacity=".2" font-size="28">七</text></svg>',
+  water_prop:'<svg viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg"><polygon points="100,22 158,78 42,78" fill="#7ba7d4" opacity=".55"/><rect x="49" y="76" width="102" height="92" fill="#7ba7d4" opacity=".38"/><rect x="58" y="86" width="26" height="26" fill="#c9a84c" opacity=".32"/><rect x="116" y="86" width="26" height="26" fill="#c9a84c" opacity=".32"/><rect x="84" y="110" width="32" height="58" fill="#7ba7d4" opacity=".58"/><circle cx="97" cy="140" r="3" fill="#c9a84c" opacity=".7"/><polygon points="30,108 58,88 86,108" fill="#7ba7d4" opacity=".42"/><rect x="34" y="106" width="48" height="62" fill="#7ba7d4" opacity=".32"/><rect x="52" y="128" width="14" height="40" fill="#0a0f1a" opacity=".5"/><polygon points="114,108 142,88 170,108" fill="#7ba7d4" opacity=".42"/><rect x="118" y="106" width="48" height="62" fill="#7ba7d4" opacity=".32"/><rect x="136" y="128" width="14" height="40" fill="#0a0f1a" opacity=".5"/></svg>',
+  water_wave:'<svg viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="62" y="18" width="76" height="104" rx="4" fill="#7ba7d4" opacity=".1" stroke="#7ba7d4" stroke-width="1"/><line x1="68" y1="32" x2="132" y2="32" stroke="#7ba7d4" stroke-width="1" opacity=".3"/><text x="74" y="66" fill="#7ba7d4" font-size="22" opacity=".45">三</text><text x="74" y="92" fill="#7ba7d4" font-size="22" opacity=".45">災</text><text x="74" y="118" fill="#7ba7d4" font-size="22" opacity=".35">消</text><line x1="68" y1="124" x2="132" y2="124" stroke="#7ba7d4" stroke-width="1" opacity=".3"/><circle cx="100" cy="8" r="8" fill="#c9a84c" opacity=".28"/><circle cx="105" cy="6" r="6" fill="#0a0f1a" opacity=".9"/><path d="M0,148 Q25,135 50,148 Q75,161 100,148 Q125,135 150,148 Q175,161 200,148 L200,200 L0,200 Z" fill="#7ba7d4" opacity=".16"/><path d="M0,163 Q25,150 50,163 Q75,176 100,163 Q125,150 150,163 Q175,176 200,163 L200,200 L0,200 Z" fill="#7ba7d4" opacity=".12"/><circle cx="30" cy="48" r="2" fill="#c9a84c" opacity=".4"/><circle cx="170" cy="78" r="2.5" fill="#c9a84c" opacity=".4"/></svg>',
+  petal_love:'<svg viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M100,158 L38,100 C18,80 20,52 40,42 C55,35 72,40 82,55 L100,78 L118,55 C128,40 145,35 160,42 C180,52 182,80 162,100 Z" fill="#e88aab" opacity=".3"/><circle cx="50" cy="38" r="10" fill="#e88aab" opacity=".32"/><circle cx="40" cy="38" r="6" fill="#e88aab" opacity=".22"/><circle cx="60" cy="38" r="6" fill="#e88aab" opacity=".22"/><circle cx="50" cy="28" r="6" fill="#e88aab" opacity=".22"/><circle cx="50" cy="48" r="6" fill="#e88aab" opacity=".22"/><circle cx="150" cy="42" r="10" fill="#e88aab" opacity=".32"/><circle cx="140" cy="42" r="6" fill="#e88aab" opacity=".22"/><circle cx="160" cy="42" r="6" fill="#e88aab" opacity=".22"/><circle cx="150" cy="32" r="6" fill="#e88aab" opacity=".22"/><circle cx="150" cy="52" r="6" fill="#e88aab" opacity=".22"/><circle cx="30" cy="80" r="2.5" fill="#c9a84c" opacity=".5"/><circle cx="170" cy="68" r="2" fill="#c9a84c" opacity=".4"/><circle cx="20" cy="148" r="2" fill="#c9a84c" opacity=".35"/><circle cx="180" cy="138" r="2.5" fill="#c9a84c" opacity=".4"/></svg>',
+  petal_dohwa:'<svg viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg"><line x1="100" y1="185" x2="100" y2="108" stroke="#8b6040" stroke-width="8" opacity=".4"/><line x1="100" y1="140" x2="62" y2="96" stroke="#8b6040" stroke-width="5" opacity=".38"/><line x1="100" y1="140" x2="138" y2="88" stroke="#8b6040" stroke-width="5" opacity=".38"/><line x1="100" y1="118" x2="76" y2="82" stroke="#8b6040" stroke-width="4" opacity=".32"/><line x1="100" y1="118" x2="128" y2="78" stroke="#8b6040" stroke-width="4" opacity=".32"/><line x1="100" y1="108" x2="100" y2="68" stroke="#8b6040" stroke-width="4" opacity=".35"/><circle cx="100" cy="52" r="14" fill="#e88aab" opacity=".48"/><circle cx="88" cy="58" r="10" fill="#e88aab" opacity=".38"/><circle cx="112" cy="58" r="10" fill="#e88aab" opacity=".38"/><circle cx="100" cy="40" r="10" fill="#e88aab" opacity=".42"/><circle cx="52" cy="82" r="12" fill="#e88aab" opacity=".48"/><circle cx="40" cy="88" r="9" fill="#e88aab" opacity=".38"/><circle cx="58" cy="72" r="9" fill="#e88aab" opacity=".38"/><circle cx="148" cy="74" r="12" fill="#e88aab" opacity=".48"/><circle cx="160" cy="80" r="9" fill="#e88aab" opacity=".38"/><circle cx="142" cy="62" r="9" fill="#e88aab" opacity=".38"/><circle cx="100" cy="52" r="4" fill="#c9a84c" opacity=".6"/><circle cx="52" cy="82" r="3.5" fill="#c9a84c" opacity=".6"/><circle cx="148" cy="74" r="3.5" fill="#c9a84c" opacity=".6"/></svg>',
+  petal_soul:'<svg viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg"><polygon points="52,45 55,32 58,45 72,45 62,53 66,67 55,59 44,67 48,53 38,45" fill="#e88aab" opacity=".6"/><polygon points="148,55 151,42 154,55 168,55 158,63 162,77 151,69 140,77 144,63 134,55" fill="#e88aab" opacity=".6"/><path d="M68,52 Q100,28 142,62" stroke="#c9a84c" stroke-width="1.5" fill="none" opacity=".45" stroke-dasharray="4,3"/><circle cx="100" cy="112" r="55" fill="none" stroke="#e88aab" stroke-width="1" opacity=".16"/><circle cx="100" cy="112" r="40" fill="none" stroke="#e88aab" stroke-width="1" opacity=".2"/><circle cx="100" cy="112" r="25" fill="none" stroke="#c9a84c" stroke-width="1" opacity=".25"/><circle cx="100" cy="112" r="10" fill="#e88aab" opacity=".28"/><circle cx="30" cy="110" r="2" fill="#c9a84c" opacity=".45"/><circle cx="170" cy="92" r="1.5" fill="#c9a84c" opacity=".45"/><circle cx="20" cy="70" r="2.5" fill="#c9a84c" opacity=".35"/><circle cx="180" cy="130" r="2" fill="#c9a84c" opacity=".35"/><text x="84" y="176" fill="#e88aab" opacity=".18" font-size="14">緣</text></svg>',
+  flame_match:'<svg viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="100" cy="100" r="70" fill="none" stroke="#e87843" stroke-width="2" opacity=".25"/><path d="M100,30 A70,70 0 0,1 100,170 A35,35 0 0,1 100,100 A35,35 0 0,0 100,30 Z" fill="#e87843" opacity=".25"/><path d="M100,30 A70,70 0 0,0 100,170 A35,35 0 0,0 100,100 A35,35 0 0,1 100,30 Z" fill="#c9a84c" opacity=".18"/><circle cx="100" cy="65" r="13" fill="#c9a84c" opacity=".32"/><circle cx="100" cy="135" r="13" fill="#e87843" opacity=".32"/><text x="85" y="84" fill="white" font-size="14" opacity=".42">陽</text><text x="85" y="154" fill="white" font-size="14" opacity=".42">陰</text><circle cx="30" cy="62" r="4" fill="#e87843" opacity=".3"/><circle cx="170" cy="62" r="4" fill="#e87843" opacity=".3"/><circle cx="30" cy="140" r="4" fill="#c9a84c" opacity=".3"/><circle cx="170" cy="140" r="4" fill="#c9a84c" opacity=".3"/></svg>',
+  flame_wed:'<svg viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="82" cy="100" r="38" fill="none" stroke="#e87843" stroke-width="14" opacity=".42"/><circle cx="118" cy="100" r="38" fill="none" stroke="#c9a84c" stroke-width="14" opacity=".38"/><polygon points="100,45 114,55 100,65 86,55" fill="#e88aab" opacity=".6"/><circle cx="30" cy="40" r="8" fill="#e87843" opacity=".25"/><circle cx="22" cy="40" r="5" fill="#e87843" opacity=".18"/><circle cx="38" cy="40" r="5" fill="#e87843" opacity=".18"/><circle cx="30" cy="32" r="5" fill="#e87843" opacity=".18"/><circle cx="30" cy="48" r="5" fill="#e87843" opacity=".18"/><circle cx="170" cy="45" r="8" fill="#c9a84c" opacity=".25"/><circle cx="162" cy="45" r="5" fill="#c9a84c" opacity=".18"/><circle cx="178" cy="45" r="5" fill="#c9a84c" opacity=".18"/><circle cx="170" cy="37" r="5" fill="#c9a84c" opacity=".18"/><circle cx="170" cy="53" r="5" fill="#c9a84c" opacity=".18"/><path d="M100,170 L88,160 C83,155 83,148 88,146 C91,144 95,146 97,150 L100,154 L103,150 C105,146 109,144 112,146 C117,148 117,155 112,160 Z" fill="#e87843" opacity=".42"/></svg>',
+  flame_past:'<svg viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M100,100 Q122,78 144,68 Q164,58 172,38" stroke="#e87843" stroke-width="2" fill="none" opacity=".25"/><path d="M100,100 Q78,122 58,132 Q38,142 28,162" stroke="#e87843" stroke-width="2" fill="none" opacity=".25"/><path d="M100,100 Q78,78 68,58 Q58,38 68,18" stroke="#c9a84c" stroke-width="1.5" fill="none" opacity=".2"/><path d="M100,100 Q122,122 132,142 Q142,162 132,182" stroke="#c9a84c" stroke-width="1.5" fill="none" opacity=".2"/><circle cx="100" cy="100" r="6" fill="#c9a84c" opacity=".8"/><circle cx="142" cy="62" r="5" fill="#c9a84c" opacity=".7"/><circle cx="58" cy="138" r="5" fill="#c9a84c" opacity=".7"/><circle cx="68" cy="52" r="3" fill="#e87843" opacity=".6"/><circle cx="132" cy="148" r="3" fill="#e87843" opacity=".6"/><circle cx="30" cy="80" r="2" fill="#c9a84c" opacity=".45"/><circle cx="170" cy="80" r="2" fill="#c9a84c" opacity=".45"/><polygon points="60,45 63,36 66,45 75,45 68,51 71,60 63,54 55,60 58,51 51,45" fill="#c9a84c" opacity=".42"/><polygon points="140,45 143,36 146,45 155,45 148,51 151,60 143,54 135,60 138,51 131,45" fill="#e87843" opacity=".42"/><line x1="66" y1="48" x2="134" y2="48" stroke="#c9a84c" stroke-width="1" opacity=".25" stroke-dasharray="3,2"/></svg>',
+  wood_year:'<svg viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="52" y="28" width="96" height="88" rx="6" fill="#7abd8f" opacity=".12" stroke="#7abd8f" stroke-width="1"/><rect x="52" y="28" width="96" height="22" rx="6" fill="#7abd8f" opacity=".25"/><text x="78" y="43" fill="white" font-size="11" opacity=".7">2026年</text><rect x="62" y="56" width="10" height="10" rx="1" fill="#7abd8f" opacity=".38"/><rect x="78" y="56" width="10" height="10" rx="1" fill="#7abd8f" opacity=".38"/><rect x="94" y="56" width="10" height="10" rx="1" fill="#c9a84c" opacity=".65"/><rect x="110" y="56" width="10" height="10" rx="1" fill="#7abd8f" opacity=".38"/><rect x="126" y="56" width="10" height="10" rx="1" fill="#7abd8f" opacity=".38"/><rect x="62" y="72" width="10" height="10" rx="1" fill="#7abd8f" opacity=".28"/><rect x="78" y="72" width="10" height="10" rx="1" fill="#c9a84c" opacity=".48"/><rect x="94" y="72" width="10" height="10" rx="1" fill="#7abd8f" opacity=".28"/><rect x="110" y="72" width="10" height="10" rx="1" fill="#7abd8f" opacity=".28"/><rect x="62" y="88" width="10" height="10" rx="1" fill="#c9a84c" opacity=".48"/><circle cx="100" cy="148" r="36" fill="#c9a84c" opacity=".18"/><line x1="100" y1="108" x2="100" y2="100" stroke="#c9a84c" stroke-width="2.5" opacity=".45"/><line x1="118" y1="112" x2="124" y2="106" stroke="#c9a84c" stroke-width="2.5" opacity=".45"/><line x1="82" y1="112" x2="76" y2="106" stroke="#c9a84c" stroke-width="2.5" opacity=".45"/></svg>',
+  wood_month:'<svg viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="28" cy="40" r="13" fill="#0d0a1a" opacity=".92" stroke="#7abd8f" stroke-width="1"/><circle cx="34" cy="38" r="9" fill="#7abd8f" opacity=".28"/><circle cx="62" cy="40" r="13" fill="#0d0a1a" opacity=".68"/><circle cx="69" cy="38" r="9" fill="#7abd8f" opacity=".38"/><circle cx="96" cy="40" r="13" fill="#0d0a1a" opacity=".42"/><circle cx="104" cy="38" r="9" fill="#7abd8f" opacity=".38"/><circle cx="130" cy="40" r="13" fill="#7abd8f" opacity=".28"/><circle cx="164" cy="40" r="13" fill="#c9a84c" opacity=".25"/><circle cx="164" cy="40" r="15" fill="none" stroke="#c9a84c" stroke-width="1.5" opacity=".32"/><circle cx="28" cy="80" r="13" fill="#c9a84c" opacity=".18" stroke="#c9a84c" stroke-width="1"/><circle cx="62" cy="80" r="13" fill="#0d0a1a" opacity=".42"/><circle cx="55" cy="78" r="9" fill="#7abd8f" opacity=".38"/><circle cx="96" cy="80" r="13" fill="#0d0a1a" opacity=".68"/><circle cx="88" cy="78" r="9" fill="#7abd8f" opacity=".28"/><circle cx="130" cy="80" r="13" fill="#0d0a1a" opacity=".92" stroke="#7abd8f" stroke-width="1"/><circle cx="164" cy="80" r="13" fill="#0d0a1a" opacity=".92" stroke="#7abd8f" stroke-width="1"/><circle cx="100" cy="150" r="38" fill="#7abd8f" opacity=".16"/><circle cx="100" cy="150" r="38" fill="#0d0a1a" opacity=".5"/><circle cx="115" cy="145" r="30" fill="#7abd8f" opacity=".2"/></svg>',
+  wood_biz:'<svg viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg"><ellipse cx="75" cy="152" rx="34" ry="10" fill="#c9a84c" opacity=".35"/><rect x="41" y="122" width="68" height="30" fill="#c9a84c" opacity=".28"/><ellipse cx="75" cy="122" rx="34" ry="10" fill="#c9a84c" opacity=".45"/><rect x="41" y="102" width="68" height="20" fill="#c9a84c" opacity=".22"/><ellipse cx="75" cy="102" rx="34" ry="10" fill="#c9a84c" opacity=".38"/><rect x="41" y="84" width="68" height="18" fill="#c9a84c" opacity=".18"/><ellipse cx="75" cy="84" rx="34" ry="10" fill="#c9a84c" opacity=".32"/><text x="63" y="90" fill="#c9a84c" font-size="12" opacity=".7">圓</text><rect x="124" y="130" width="16" height="40" rx="2" fill="#7abd8f" opacity=".38"/><rect x="146" y="100" width="16" height="70" rx="2" fill="#7abd8f" opacity=".48"/><rect x="168" y="68" width="16" height="102" rx="2" fill="#7abd8f" opacity=".58"/><line x1="136" y1="78" x2="180" y2="38" stroke="#7abd8f" stroke-width="2.5" opacity=".52"/><polygon points="180,38 170,42 178,50" fill="#7abd8f" opacity=".52"/><circle cx="30" cy="75" r="18" fill="#c9a84c" opacity=".15" stroke="#c9a84c" stroke-width="1"/><text x="23" y="81" fill="#c9a84c" font-size="13" opacity=".42">財</text></svg>'
+};
+const N=C.length;
+let cur=0;
+
+// 렌더
+C.forEach((c,i)=>{
+  const d=document.createElement('div');
+  d.className='card'+(c.cl?' '+c.cl:'');
+  d.dataset.i=i;
+  d.innerHTML=`
+    <div class="cnum">${i+1}<span class="tot">/${N}</span></div>
+    ${c.tag?`<div class="ctag">${c.tag}</div>`:''}
+    <div class="cvis">${c.img?`<img class="card-img" src="${c.img}" alt="${c.title}">`:PHOTO_BG[c.bg||c.tag]?`<div class="cvis-photo"><img src="${PHOTO_BG[c.bg||c.tag]}" alt="${c.title}" loading="lazy"></div><div class="vico" role="img" aria-label="${c.title}">${c.v}</div>`:`<div class="vico" role="img" aria-label="${c.title}">${c.v}</div>`}</div>
+    <div class="ctxt">
+      <div class="ctitle">${c.title}</div>
+      ${c.sub?`<div class="csub">${c.sub}</div>`:''}
+      <div class="cdivider"></div>
+      <div class="cbody">${c.body.replace(/\n/g,'<br>')}</div>
+      ${c.foot?`<div class="cfoot">${c.foot}</div>`:''}
+    </div>
+    <div class="cbrand"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="8.5" stroke="#c9a84c" stroke-width=".7"/><path d="M10,2 A8,8 0 0,1 10,18 A4,4 0 0,1 10,10 A4,4 0 0,0 10,2Z" fill="#c9a84c" opacity=".75"/><circle cx="10" cy="6" r="1.8" fill="#0d0a1a"/><circle cx="10" cy="14" r="1.8" fill="#c9a84c"/></svg>천지명리사주</div>`;
+  sl.appendChild(d);
+  // 도트
+  const dot=document.createElement('div');
+  dot.className='dot'+(i===0?' on':'');
+  dot.setAttribute('aria-label',`${i+1}번 카드`);
+  dot.addEventListener('click',()=>goTo(i));
+  dotsWrap.appendChild(dot);
+});
+
+function goTo(idx){
+  if(idx<0||idx>=N)return;
+  cur=idx;
+  sl.children[idx].scrollIntoView({behavior:'smooth',block:'nearest',inline:'start'});
+  update();
+}
+function update(){
+  ctr.textContent=`${cur+1} / ${N}`;
+  prev.disabled=cur===0;
+  next.disabled=cur===N-1;
+  dotsWrap.querySelectorAll('.dot').forEach((d,i)=>d.classList.toggle('on',i===cur));
+}
+prev.addEventListener('click',()=>goTo(cur-1));
+next.addEventListener('click',()=>goTo(cur+1));
+document.addEventListener('keydown',e=>{
+  if(e.key==='ArrowRight')goTo(cur+1);
+  if(e.key==='ArrowLeft')goTo(cur-1);
+});
+
+// 스크롤 위치 감지
+const obs=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting){
+      cur=+e.target.dataset.i;
+      update();
+    }
+  });
+},{root:sl,threshold:.5});
+[...sl.children].forEach(c=>obs.observe(c));
+update();
+</script>

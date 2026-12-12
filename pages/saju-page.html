@@ -5,7 +5,7 @@
 .auto-info-card .aic-text{flex:1}
 .auto-info-card .aic-val{font-weight:700;color:var(--fg);font-size:14px;margin-top:2px}
 </style></head><body>
-<title>사주마루 스튜디오</title>
+<title>천지명리사주 스튜디오</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Nanum+Gothic:wght@400;700;800&display=swap">
 <style>
 :root{
@@ -374,7 +374,7 @@ body{padding:0 16px;padding-block:0;font-size:16px}
 <!-- 헤더 -->
 <div class="app-header">
   <div class="eyebrow">✦ 명리 분석 시스템 ✦</div>
-  <h1><em>사주마루</em></h1>
+  <h1><em>천지명리사주</em></h1>
   <div style="display:inline-flex;align-items:center;gap:8px;margin-top:14px;background:color-mix(in srgb,var(--gold) 12%,var(--bg2));border:1.5px solid color-mix(in srgb,var(--gold) 40%,transparent);border-radius:10px;padding:8px 16px">
     <span style="font-size:18px">🔮</span>
     <span style="font-size:14px;font-weight:700;color:var(--gold)">개별 항목 18,000원부터 · 종합 35,000원</span>
@@ -1495,7 +1495,7 @@ ${couplePoints?"분석 포인트: "+couplePoints:""}
 - 오행/일간 기준 궁합 분석
 - 두 사람이 맞는 이유 / 주의할 점 각 1~2가지
 - 해시태그 10개 (한국어 + 영어 혼합)
-- CTA: "사주마루 링크는 프로필에"`;
+- CTA: "천지명리사주 링크는 프로필에"`;
   } else {
     const extra=getChipValues("chipExtra").join(" / ");
     const focus=getChipValues("chipFocus").join(" / ");
@@ -1545,7 +1545,7 @@ ${focus?"강조 포인트: "+focus:""}
 - 썸네일 제목 (굵은 글자, 15자 이내)
 - 스크립트 본문 (초 단위 타임코드 포함)
 - 해시태그 10개 (한국어 + 영어 혼합)
-- CTA: "사주마루 링크는 프로필에"`;
+- CTA: "천지명리사주 링크는 프로필에"`;
   }
 
   try{
@@ -1607,7 +1607,7 @@ async function generateAd(){
 
   const prompt=`${PLAT_PROMPTS[selectedPlat]}
 강조할 상품/특징: ${product}
-서비스명: 사주마루 (사주 분석)
+서비스명: 천지명리사주 (사주 분석)
 CTA: 프로필 링크 클릭 또는 채널 메시지
 한국어로 작성.`;
 
@@ -2824,7 +2824,7 @@ body{padding-top:48px}
   <button class="print-btn" onclick="window.print()">🖨️ 인쇄 / PDF 저장</button>
 </div>
 <div class="cover">
-  <div class="cover-eyebrow">사주마루 스튜디오 · 사주원리 통합 보고서</div>
+  <div class="cover-eyebrow">천지명리사주 스튜디오 · 사주원리 통합 보고서</div>
   <div class="cover-title">四柱命理(사주명리)<br>종합 분석 보고서</div>
   <div class="cover-name">${name} 선생님</div>
   <div class="cover-meta">${m.year||""}년 ${m.month||""}월 ${m.day||""}일 ${m.calNote||""} · ${m.gender||""} · ${m.timeStr||""}</div>
@@ -2859,12 +2859,12 @@ body{padding-top:48px}
   ${bodyHtml}
 </div>
 <div class="contact-footer">
-  <div class="contact-footer-title">📞 사주마루 스튜디오 — 상담 문의</div>
+  <div class="contact-footer-title">📞 천지명리사주 스튜디오 — 상담 문의</div>
   <div class="contact-links">
-    <a href="${CONTACT_LINK_URL}" target="_blank" class="contact-link">🔗 사주마루 스튜디오</a>
+    <a href="${CONTACT_LINK_URL}" target="_blank" class="contact-link">🔗 천지명리사주 스튜디오</a>
     <a href="${CONTACT_CHANNEL_URL}" target="_blank" class="contact-link">💬 카카오 채널 문의</a>
   </div>
-  <div class="contact-note">본 보고서는 사주마루 스튜디오에서 생성되었습니다.<br>무단 복제 및 배포를 금합니다.</div>
+  <div class="contact-note">본 보고서는 천지명리사주 스튜디오에서 생성되었습니다.<br>무단 복제 및 배포를 금합니다.</div>
 </div>
 </body></html>`;
   const win=window.open('','_blank');
@@ -3139,9 +3139,9 @@ async function generateDailyBatch(){
   ].slice(0,topics.length);
 
   const topicLines=topics.map((t,i)=>`주제${i+1}(${["유튜브","인스타","틱톡"][i]||"플랫폼"+(i+1)}): ${t.emoji} ${t.name} — ${t.desc}`).join("\n");
-  const sectionLines=platforms.map((p,i)=>`━━━━━━━━━━━━━━━━━━━━\n【${p.label}】\n형식: ${p.fmt}\n서비스: 사주마루 | CTA: "${p.cta}"`).join("\n\n");
+  const sectionLines=platforms.map((p,i)=>`━━━━━━━━━━━━━━━━━━━━\n【${p.label}】\n형식: ${p.fmt}\n서비스: 천지명리사주 | CTA: "${p.cta}"`).join("\n\n");
 
-  const batchPrompt=`오늘(${today}) 사주마루 SNS 콘텐츠를 ${topics.length}개 작성해 주세요.
+  const batchPrompt=`오늘(${today}) 천지명리사주 SNS 콘텐츠를 ${topics.length}개 작성해 주세요.
 ${extra?"추가 설정: "+extra:""}
 
 ${topicLines}
@@ -3432,9 +3432,9 @@ async function generateSimple(){
   document.getElementById("simpleResult").hidden=true;
 
   const nameStr=name?(hanja?`${name}(${hanja})`:`${name}`):"의뢰인";
-  document.getElementById("simResultTitle").textContent=`📋 ${nameStr} — 사주마루 간단본`;
+  document.getElementById("simResultTitle").textContent=`📋 ${nameStr} — 천지명리사주 간단본`;
 
-  const prompt=`당신은 35년 경력의 전통 사주명리학 전문가입니다. 아래 정보로 사주마루 간단본(簡單本) 풀이를 작성해주세요.
+  const prompt=`당신은 35년 경력의 전통 사주명리학 전문가입니다. 아래 정보로 천지명리사주 간단본(簡單本) 풀이를 작성해주세요.
 
 【의뢰인 정보】
 이름: ${nameStr}
@@ -3762,8 +3762,8 @@ function copyCheol(){
 ══════════════════════════════════════ -->
 <div class="tab-panel" id="tab-simple">
 <div id="sec-simple" style="scroll-margin-top:56px"></div>
-  <div class="section-title">📋 사주마루 간단본</div>
-  <div class="simple-notice"><b>사주마루 간단본</b>은 위 분석 섹션의 생년월일·성별·이름 정보를 그대로 활용합니다.<br>위 <b>🔮 분석 → Step 1</b>에서 정보를 먼저 입력해 주세요.</div>
+  <div class="section-title">📋 천지명리사주 간단본</div>
+  <div class="simple-notice"><b>천지명리사주 간단본</b>은 위 분석 섹션의 생년월일·성별·이름 정보를 그대로 활용합니다.<br>위 <b>🔮 분석 → Step 1</b>에서 정보를 먼저 입력해 주세요.</div>
 
   <div hidden aria-hidden="true">
     <input type="text" id="simName">
@@ -3792,7 +3792,7 @@ function copyCheol(){
   </div>
   <div id="simpleResult" hidden>
     <div class="cheol-result-head" style="margin-top:14px;border-radius:14px 14px 0 0;display:flex;justify-content:space-between;align-items:center">
-      <span id="simResultTitle">사주마루 간단본</span>
+      <span id="simResultTitle">천지명리사주 간단본</span>
       <button onclick="copySimple()" style="padding:4px 12px;font-size:11px;font-weight:700;background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.3);border-radius:6px;color:#fff;cursor:pointer">📋 복사</button>
     </div>
     <div class="simple-result" id="simpleBody"></div>
@@ -3887,14 +3887,14 @@ function copyCheol(){
 
 <hr class="sec-divider">
 <!-- ══════════════════════════════════════
-     어드민: 리브랜딩 도구 (사주톡톡 → 사주마루)
+     어드민: 리브랜딩 도구 (구 브랜드 → 천지명리사주)
 ══════════════════════════════════════ -->
 <div class="tab-panel" id="tab-rebrand" style="padding-bottom:80px;display:none">
 <div id="sec-rebrand" style="scroll-margin-top:56px"></div>
 <div class="sec-section">
   <div class="sec-heading">🔄 리브랜딩 도구 <span style="font-size:13px;font-weight:400;color:var(--fg3)">(내부 전용)</span></div>
   <div style="background:color-mix(in srgb,var(--gold) 8%,var(--bg2));border:1px solid color-mix(in srgb,var(--gold) 30%,var(--border));border-radius:12px;padding:14px 16px;margin-bottom:20px;font-size:13px;color:var(--fg2);line-height:1.7">
-    사주표준랩에서 받은 결과물을 붙여넣으면 <strong style="color:var(--fg)">사주마루</strong> 브랜드로 자동 교체해줘.
+    사주표준랩에서 받은 결과물을 붙여넣으면 <strong style="color:var(--fg)">천지명리사주</strong> 브랜드로 자동 교체해줘.
   </div>
   <div class="field">
     <label>원본 (사주표준랩/사주톡톡 결과 붙여넣기)</label>
@@ -3922,7 +3922,7 @@ function copyCheol(){
 <script>
 // ─── 리브랜딩 도구 ──────────────────────────────────────────────────────────
 const DEFAULT_RB_RULES=[
-  {from:"사주톡톡",to:"사주마루"},
+  {from:"사주톡톡",to:"천지명리사주"},
   {from:"sajutalk",to:"sajumaru"},
   {from:"SAJUTALK",to:"SAJUMARU"},
 ];
@@ -3988,7 +3988,7 @@ renderRbRules();
     <div style="display:flex;align-items:center;gap:12px">
       <span style="font-size:28px">📋</span>
       <div>
-        <div style="font-family:var(--fdisp);font-size:16px;font-weight:900;color:var(--accent);line-height:1.2">사주마루 명리분석 신청서</div>
+        <div style="font-family:var(--fdisp);font-size:16px;font-weight:900;color:var(--accent);line-height:1.2">천지명리사주 명리분석 신청서</div>
         <div style="font-size:12px;color:var(--fg3);margin-top:3px">항목 선택 → 카카오톡으로 바로 신청</div>
       </div>
     </div>
