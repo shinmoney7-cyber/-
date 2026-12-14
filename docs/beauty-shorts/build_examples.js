@@ -26,7 +26,13 @@ for (const [, v, i, f] of block.matchAll(/"([A-Z])-(\d+)": "([^"]+)"/g)) (MAP[v]
   for (const v of ['A', 'B', 'C', 'D', 'E', 'F', 'H', 'L', 'I']) {
     await p.click('#tab-' + v); await p.waitForTimeout(200);
     for (const [i, f] of Object.entries(MAP[v] || {})) await p.setInputFiles(`#ph-${v}-${i}`, path.join(REF, f));
-    await p.waitForTimeout(800);
+    await p.waitForTimeout(300);
+    { // 기본 얼굴: 이 버전에서 가장 많이 쓴 사진 (사진을 따로 안 넣은 얼굴 장면에 들어감)
+      const cnt = {}; for (const f of Object.values(MAP[v] || {})) cnt[f] = (cnt[f] || 0) + 1;
+      const top = Object.keys(cnt).sort((a, b) => cnt[b] - cnt[a])[0];
+      if (top) await p.evaluate(([v, d]) => new Promise(r => { const im = new Image(); im.onload = () => { BS.PHOTOS['face-' + v] = im; r(); }; im.src = d; }), [v, 'data:image/webp;base64,' + fs.readFileSync(path.join(REF, top)).toString('base64')]);
+    }
+    await p.waitForTimeout(500);
     for (const i of Object.keys(MAP[v] || {})) await save(`BS.sceneCanvas('${v}',${i},{clean:true}).toDataURL('image/jpeg',0.9)`, `photo_${v}${+i + 1}.jpg`);
     const n = await p.evaluate(`BS.VERSIONS['${v}'].scenes.length`);
     for (let i = 0; i < n; i++) await save(`(()=>{const s=BS.sceneCanvas('${v}',${i},{clean:true});const c=document.createElement('canvas');c.width=432;c.height=768;c.getContext('2d').drawImage(s,0,0,432,768);return c.toDataURL('image/jpeg',0.82)})()`, `frames/${v}${i + 1}.jpg`);

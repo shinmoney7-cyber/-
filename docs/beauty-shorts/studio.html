@@ -53,6 +53,20 @@ header.top { display: flex; flex-wrap: wrap; align-items: flex-end; justify-cont
 .monitor { position: sticky; top: calc(env(safe-area-inset-top, 0px) + 12px); display: grid; gap: 10px; }
 .screen { background: #000; border-radius: 22px; padding: 8px; box-shadow: 0 10px 30px rgba(40, 10, 25, .18); }
 .screen canvas { display: block; width: 100%; aspect-ratio: 9 / 16; border-radius: 15px; max-width: 100%; }
+.tools { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 4px; }
+.tools button { border: 1px solid var(--line); background: var(--bg); color: var(--fg); border-radius: 8px; padding: 5px 9px; font: 500 12px var(--body); cursor: pointer; }
+.tools button[data-op="del"] { color: #b3261e; }
+.edit { border-radius: 6px; padding: 0 3px; margin: 0 -3px; outline: none; }
+.edit:hover { background: var(--accent-soft); } .edit:focus { background: var(--bg); box-shadow: 0 0 0 2px var(--accent); }
+.addrow { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; background: var(--panel); border: 1px dashed var(--accent); border-radius: 12px; padding: 12px; }
+.addrow select { font: 500 14px var(--body); padding: 7px 8px; border-radius: 8px; border: 1px solid var(--line); background: var(--bg); color: var(--fg); }
+.addrow small { flex-basis: 100%; color: var(--muted); font-size: 12px; }
+.sizechip { justify-self: center; font-family: var(--mono); font-size: 12px; color: var(--muted); }
+.face { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; font-size: 13px; }
+.face small { flex-basis: 100%; color: var(--muted); font-size: 12px; }
+.screen { position: relative; border-radius: 36px; padding: 12px; }
+.screen::before { content: ""; position: absolute; top: 18px; left: 50%; width: 70px; height: 18px; margin-left: -35px; background: #000; border-radius: 999px; z-index: 1; }
+.screen canvas { border-radius: 26px; }
 .ctrl { display: flex; flex-wrap: wrap; gap: 8px; }
 .btn { border: 1px solid var(--line); background: var(--panel); color: var(--fg); border-radius: 10px; padding: 9px 12px; font: 500 14px var(--body); cursor: pointer; }
 .btn.primary { background: var(--accent); border-color: var(--accent); color: var(--bg); }
@@ -189,10 +203,13 @@ header.top { display: flex; flex-wrap: wrap; align-items: flex-end; justify-cont
 
     <aside class="monitor" aria-label="9:16 미리보기">
       <div class="screen"><canvas id="preview" width="540" height="960"></canvas></div>
+      <div class="sizechip">9:16 숏폼 · 1080×1920</div>
+      <div class="face"><b>기본 얼굴</b><label class="btn small" for="faceIn">사진 넣기</label><input type="file" accept="image/*" id="faceIn" hidden><button class="btn small" type="button" id="faceClear" hidden>빼기</button><small id="faceNote">얼굴 장면은 이 사진이 기본 배경이 돼요</small></div>
       <label class="toggle"><input type="checkbox" id="safe"> 플랫폼 UI 가림 영역 표시</label>
       <div class="ctrl">
         <button class="btn primary" id="exportFrame">이 장면 이미지 만들기</button>
         <button class="btn" id="exportBoard">스토리보드 한 장 만들기</button>
+        <button class="btn" id="phoneView">폰 화면으로 보기</button>
       </div>
     </aside>
   </div>
@@ -377,6 +394,7 @@ function persist() {
     const subs = {}; for (const k in VERSIONS) subs[k] = (VERSIONS[k]._all || VERSIONS[k].scenes).map(s => s.sub);
     localStorage.setItem("bs-studio", JSON.stringify({ v: state.v, subs }));
   } catch (e) {}
+  if (typeof saveEdits === "function") saveEdits();
 }
 const risky = text => RISKY.filter(w => text.includes(w));
 
@@ -512,7 +530,7 @@ function drawScene(ctx, v, idx, opts = {}) { return withProduct(v, () => drawSce
 function drawScene0(ctx, v, idx, opts = {}) {
   const s = VERSIONS[v].scenes[idx];
   ctx.save(); ctx.clearRect(0, 0, W, H);
-  const photo = PHOTOS[typeof sceneKey === "function" ? sceneKey(v, idx) : v + "-" + idx];
+  const photo = scenePhoto(v, idx);
   if (photo) {
     ctx.fillStyle = "#ffffff"; ctx.fillRect(0, 0, W, H); // 배경이 투명한 사진 대비
     const r = Math.max(W / photo.naturalWidth, H / photo.naturalHeight), pw = photo.naturalWidth * r, ph = photo.naturalHeight * r;
@@ -653,6 +671,98 @@ const sceneKey = (v, idx) => { const s = VERSIONS[v].scenes[idx]; return v + "-"
 const versionSec = v => secOf(VERSIONS[v].scenes[VERSIONS[v].scenes.length - 1].t.split("–")[1]);
 const baseSec = v => { const V = VERSIONS[v], a = V._all || V.scenes, s = a[a.length - 1]; return secOf((s._t0 || s.t).split("–")[1]); };
 
+/* ---------- 기본 얼굴 · 장면 편집(추가·순서·삭제) · 폰 화면 (두 앱 공용) ---------- */
+// 장면에 사진을 따로 넣지 않았으면 모델 얼굴(기본 얼굴)이 배경이 된다. 제품·손등 클로즈업 장면만 일러스트 유지.
+// PHOTOS[key] === false 는 "이 장면은 일러스트로" 직접 고른 상태.
+const FACE_KINDS = new Set(["face", "glow", "day1", "day7", "hold", "cta", "eye", "lip"]);
+const faceOf = v => PHOTOS["face-" + v] || PHOTOS.face || null;
+function scenePhoto(v, idx) {
+  const s = VERSIONS[v].scenes[idx], p = PHOTOS[sceneKey(v, idx)];
+  if (p === false) return null;
+  if (p) return p;
+  return s && FACE_KINDS.has(s.kind) ? faceOf(v) : null;
+}
+// 새 장면 틀: 모든 장면에 표정·동작을 넣는다
+const SCENE_TEMPLATES = {
+  face: { label: "얼굴 리액션", stage: "흥미", shot: "모델이 제품을 보고 반응 — 고개를 카메라 쪽으로", say: "이거 진짜예요.", sub: "새 장면 자막", cam: "얼굴 클로즈업 · 2x · 링라이트 정면 · 1~2초", fx: "'띵' 효과음", emo: "눈 크게 뜨며 놀람 → 입꼬리 올린 미소" },
+  glow: { label: "결과 얼굴", stage: "욕망", shot: "사용 후 얼굴 — 고개를 천천히 좌우로", say: "이렇게 달라져요.", sub: "결과 컷", cam: "얼굴 클로즈업 · 2x · 전후 같은 위치·조명", fx: "'반짝' 효과음", emo: "자신감 있는 미소, 턱 살짝 들기" },
+  hold: { label: "제품 들고 보여주기", stage: "흥미", shot: "제품을 볼 옆에 들고 라벨을 카메라로", say: "오늘 쓸 제품이에요.", sub: "[제품명]", cam: "바스트샷 · 1x · 라벨 정면", fx: "'뽁' 효과음", emo: "고개 갸웃 + 눈웃음" },
+  label: { label: "제품 클로즈업", stage: "흥미", shot: "제품 라벨·질감 매크로 — 손으로 천천히 돌리기", say: "[제품명]이에요.", sub: "[제품명]", cam: "매크로 · 3x · 측면 림라이트", fx: "'딸깍' ASMR", emo: "(손 연기) 천천히 돌리다 라벨에서 멈춤" },
+  product: { label: "제품 단독 컷", stage: "행동", shot: "제품만 화면 중앙에", say: "제품 정보는 아래에서.", sub: "[제품명]", cam: "탑다운 · 소품 최소", fx: "배경음악 유지", emo: "(제품 컷) 손이 제품을 내려놓음" },
+  open: { label: "뚜껑 열기", stage: "흥미", shot: "뚜껑을 여는 순간 클로즈업", say: "열어볼게요.", sub: "오픈!", cam: "손+용기 매크로 · 3x · 60fps 슬로", fx: "'딸깍' 효과음", emo: "(손 연기) 기대감 있게 천천히" },
+  drop: { label: "제형·텍스처", stage: "흥미", shot: "제형이 떨어지거나 늘어나는 장면", say: "제형은 이래요.", sub: "제형 체크", cam: "극접사 · 120fps 슬로 · 백라이트", fx: "'똑' 효과음", emo: "(제품 컷) 제형 강조" },
+  swatch: { label: "손등·팔 발색 (실촬영)", stage: "흥미", shot: "[실촬영] 손등에 발색", say: "손등에 발라보면,", sub: "발색 체크", cam: "탑다운 · 자연광 · 필터 금지", fx: "긋는 소리 ASMR", emo: "(손 연기) 한 번에 쓱" },
+  hand: { label: "손등 흡수·텍스처", stage: "흥미", shot: "손등에 펴 발라 흡수되는 모습", say: "펴 바르면,", sub: "흡수 체크", cam: "손등 측면 매크로 · 백라이트", fx: "'슥' 효과음", emo: "(손 연기) 부드럽게 펴 바르기" },
+  eye: { label: "눈 바르기", stage: "욕망", shot: "눈가에 바르는 장면", say: "눈가에 이렇게,", sub: "눈가 포인트", cam: "눈 매크로 · 3x · 위에서 15°", fx: "'톡' 효과음", emo: "집중 — 입술 살짝 오므림, 눈 뜨는 순간 또렷하게" },
+  lip: { label: "입술 바르기", stage: "욕망", shot: "입술에 바르는 장면", say: "입술에 톡톡,", sub: "입술 포인트", cam: "입술 매크로 · 3x · 정면", fx: "'톡톡' 효과음", emo: "입술 '음파' 후 미소" },
+  cta: { label: "링크 안내", stage: "행동", shot: "손가락으로 화면 위(프로필)를 가리키기", say: "정보는 프로필 링크에 있어요.", sub: "정보는 프로필 링크에 ↑", cam: "바스트샷 · 1x · 하단 20% 비움", fx: "배경음악 페이드아웃", emo: "밝게 웃으며 고개 끄덕" },
+};
+const ORIG_SCENES = {}; for (const k in VERSIONS) ORIG_SCENES[k] = JSON.stringify(VERSIONS[k].scenes);
+const EDITED = new Set();
+function editList(v) { const V = VERSIONS[v]; if (!V._all) { V._all = V.scenes.slice(); V._all.forEach((s, i) => { s._i = i; s._t0 = s.t; s._cam0 = s.cam; }); } return V._all; }
+function saveEdits() {
+  try {
+    const o = {};
+    EDITED.forEach(v => { if (VERSIONS[v] && VERSIONS[v]._all && ORIG_SCENES[v]) o[v] = VERSIONS[v]._all.map(s => ({ kind: s.kind, stage: s.stage, shot: s.shot, say: s.say, sub: s.sub, cam: s._cam0 ?? s.cam, fx: s.fx, emo: s.emo, _i: s._i, t: s._t0 || s.t })); });
+    localStorage.setItem("bs-edit", JSON.stringify(o));
+  } catch (e) {}
+}
+function loadEdits() {
+  try {
+    const o = JSON.parse(localStorage.getItem("bs-edit") || "null"); if (!o) return;
+    for (const v in o) { const V = VERSIONS[v]; if (!V || !Array.isArray(o[v]) || !o[v].length) continue; V._all = o[v].map(x => ({ ...x, _t0: x.t, _cam0: x.cam })); V.scenes = V._all.slice(); EDITED.add(v); }
+  } catch (e) {}
+}
+// 편집하면 원래 길이(편집된 장면 전체) 기준으로 시간을 다시 매긴다
+function commitEdit(v) {
+  const a = VERSIONS[v]._all; let t = 0;
+  a.forEach(s => { const [x, y] = s._t0.split("–").map(secOf), d = Math.max(1, y - x); s._t0 = clock(t) + "–" + clock(t + d); t += d; });
+  EDITED.add(v); delete LEN_SET[v]; try { localStorage.setItem("bs-len", JSON.stringify(LEN_SET)); } catch (e) {}
+  setLength(v, null); saveEdits();
+}
+const posOf = (v, idx) => editList(v).indexOf(VERSIONS[v].scenes[idx]);
+function moveScene(v, idx, dir) { const p = posOf(v, idx), a = VERSIONS[v]._all, q = p + dir; if (p < 0 || q < 0 || q >= a.length) return idx; [a[p], a[q]] = [a[q], a[p]]; commitEdit(v); return q; }
+function removeScene(v, idx) { const p = posOf(v, idx), a = VERSIONS[v]._all; if (p < 0 || a.length <= 1) return idx; a.splice(p, 1); commitEdit(v); return Math.min(p, a.length - 1); }
+function newKey() { return "n" + Date.now().toString(36) + Math.random().toString(36).slice(2, 5); }
+function addScene(v, idx, kind) {
+  const T = SCENE_TEMPLATES[kind] || SCENE_TEMPLATES.face, a = editList(v), p = idx == null ? a.length - 1 : posOf(v, idx);
+  const s = { kind, stage: T.stage, shot: T.shot, say: T.say, sub: T.sub, cam: T.cam, fx: T.fx, emo: T.emo, t: "0:00–0:02", _i: newKey(), _t0: "0:00–0:02", _cam0: T.cam };
+  a.splice(p + 1, 0, s); commitEdit(v); return p + 1;
+}
+function dupScene(v, idx) { const p = posOf(v, idx), a = VERSIONS[v]._all; if (p < 0) return idx; const s = { ...a[p], _i: newKey() }; a.splice(p + 1, 0, s); commitEdit(v); return p + 1; }
+function sceneSec(v, idx, delta) { const p = posOf(v, idx), s = VERSIONS[v]._all[p]; if (!s) return idx; const [x, y] = s._t0.split("–").map(secOf); s._t0 = clock(x) + "–" + clock(x + Math.max(1, y - x + delta)); commitEdit(v); return p; }
+function setSceneText(v, idx, field, val) { const s = VERSIONS[v].scenes[idx]; if (!s) return; editList(v); s[field] = val; if (field === "cam") { s._cam0 = val; } EDITED.add(v); saveEdits(); }
+function resetScenes(v) { if (!ORIG_SCENES[v]) return; EDITED.delete(v); saveEdits(); const V = VERSIONS[v]; delete V._all; V.scenes = JSON.parse(ORIG_SCENES[v]); delete LEN_SET[v]; try { localStorage.setItem("bs-len", JSON.stringify(LEN_SET)); } catch (e) {} }
+loadEdits();
+
+// 폰 화면(9:16 · 1080×1920)으로 장면을 꽉 차게 보기 · 좌우 탭으로 넘기기 · 재생하면 장면 길이대로 넘어감
+function openPhone(v, start) {
+  let i = start || 0, timer = null;
+  const ov = document.createElement("div");
+  ov.setAttribute("role", "dialog"); ov.setAttribute("aria-label", "폰 화면 미리보기 9:16");
+  ov.style.cssText = "position:fixed;inset:0;z-index:9999;background:#000;display:flex;align-items:center;justify-content:center;touch-action:manipulation";
+  const c = document.createElement("canvas"); c.width = W; c.height = H;
+  c.style.cssText = "height:min(100dvh, calc(100vw * 16 / 9));width:auto;aspect-ratio:9/16;max-width:100vw;display:block;background:#111";
+  const bar = document.createElement("div");
+  bar.style.cssText = "position:fixed;left:0;right:0;top:0;display:flex;gap:8px;align-items:center;justify-content:space-between;padding:calc(env(safe-area-inset-top,0px) + 10px) 12px 10px;font:600 14px system-ui,sans-serif;color:#fff;background:linear-gradient(#000a,#0000)";
+  const info = document.createElement("span"); info.style.cssText = "font-size:12px;line-height:1.3;min-width:0"; const mk = t => { const b = document.createElement("button"); b.type = "button"; b.textContent = t; b.style.cssText = "border:1px solid #fff6;background:#0008;color:#fff;border-radius:999px;padding:8px 12px;font:600 14px system-ui,sans-serif;cursor:pointer;white-space:nowrap"; return b; };
+  const play = mk("▶ 재생"), close = mk("닫기 ✕");
+  const right = document.createElement("span"); right.style.cssText = "display:flex;gap:8px"; right.append(play, close); bar.append(info, right);
+  ov.append(c, bar); document.body.appendChild(ov);
+  const n = () => VERSIONS[v].scenes.length;
+  const dur = k => { const [a, b] = VERSIONS[v].scenes[k].t.split("–").map(secOf); return Math.max(1, b - a) * 1000; };
+  const paint = () => { const ctx = c.getContext("2d"); ctx.setTransform(1, 0, 0, 1, 0, 0); drawScene(ctx, v, i, { clean: true }); info.textContent = `${v}안 ${i + 1}/${n()} · ${VERSIONS[v].scenes[i].t} · 9:16 1080×1920`; };
+  const stop = () => { clearTimeout(timer); timer = null; play.textContent = "▶ 재생"; };
+  const step = () => { if (i >= n() - 1) return stop(); i++; paint(); timer = setTimeout(step, dur(i)); };
+  play.onclick = e => { e.stopPropagation(); if (timer) return stop(); if (i >= n() - 1) { i = 0; paint(); } play.textContent = "❚❚ 정지"; timer = setTimeout(step, dur(i)); };
+  const done = () => { stop(); ov.remove(); document.removeEventListener("keydown", key); };
+  close.onclick = e => { e.stopPropagation(); done(); };
+  c.onclick = e => { stop(); const r = c.getBoundingClientRect(); i = Math.max(0, Math.min(n() - 1, i + (e.clientX - r.left < r.width / 3 ? -1 : 1))); paint(); };
+  const key = e => { if (e.key === "Escape") done(); else if (e.key === "ArrowRight") { stop(); i = Math.min(n() - 1, i + 1); paint(); } else if (e.key === "ArrowLeft") { stop(); i = Math.max(0, i - 1); paint(); } };
+  document.addEventListener("keydown", key);
+  paint(); close.focus();
+}
+
 /* ---------- UI ---------- */
 const $ = id => document.getElementById(id);
 const preview = $("preview"), pctx = preview.getContext("2d");
@@ -687,13 +797,24 @@ function renderScenes() {
         <div class="row"><span>효과</span><span></span></div>
         <div class="row"><span>사진</span><div class="photo"><label class="btn small" for="ph-${state.v}-${idx}">사진 넣기</label><input type="file" accept="image/*" id="ph-${state.v}-${idx}" hidden><button class="btn small" type="button" data-clear hidden>사진 빼기</button><span class="pname"></span></div></div>
         <div class="flag" hidden></div>
+        <div class="tools" role="group" aria-label="${idx + 1}번 장면 편집"><button type="button" data-op="up" title="앞으로">▲ 앞으로</button><button type="button" data-op="down" title="뒤로">▼ 뒤로</button><button type="button" data-op="minus">−1초</button><button type="button" data-op="plus">+1초</button><button type="button" data-op="dup">복제</button><button type="button" data-op="del">삭제</button></div>
       </div>`;
     const spans = el.querySelectorAll(".row > span:nth-child(2)");
-    spans[0].textContent = s.shot; spans[1].textContent = s.cam; spans[2].textContent = s.say; spans[3].textContent = s.emo || "—"; spans[4].textContent = s.fx;
+    [["shot", s.shot], ["cam", s._cam0 ?? s.cam], ["say", s.say], ["emo", s.emo || ""], ["fx", s.fx]].forEach(([f, val], k) => {
+      const sp = spans[k]; sp.textContent = val; sp.contentEditable = "true"; sp.spellcheck = false; sp.className = "edit"; sp.setAttribute("role", "textbox"); sp.setAttribute("aria-label", ["화면", "촬영", "대사", "표정", "효과"][k]);
+      sp.addEventListener("input", () => { setSceneText(state.v, idx, f, sp.textContent.trim()); if (f === "cam") s.cam = s._cam0; });
+      sp.addEventListener("click", e => e.stopPropagation());
+    });
+    el.querySelectorAll(".tools button").forEach(b => b.addEventListener("click", e => {
+      e.stopPropagation(); const op = b.dataset.op, v = state.v;
+      if (op === "del" && !confirm(`${idx + 1}번 장면을 지울까요?`)) return;
+      const ni = op === "up" ? moveScene(v, idx, -1) : op === "down" ? moveScene(v, idx, 1) : op === "minus" ? sceneSec(v, idx, -1) : op === "plus" ? sceneSec(v, idx, 1) : op === "dup" ? dupScene(v, idx) : removeScene(v, idx);
+      state.i = ni; persist(); render();
+    }));
     const ta = el.querySelector("textarea"), flag = el.querySelector(".flag"), cnt = el.querySelector(".count");
     ta.value = s.sub;
     const key = sceneKey(state.v, idx), fileIn = el.querySelector('input[type="file"]'), clr = el.querySelector("[data-clear]"), pname = el.querySelector(".pname");
-    const syncPhoto = () => { clr.hidden = !PHOTOS[key]; pname.textContent = PHOTOS[key] ? "실사 사진 사용 중" : "없으면 일러스트 시안"; };
+    const syncPhoto = () => { clr.hidden = !PHOTOS[key]; pname.textContent = PHOTOS[key] ? "이 장면 전용 사진 사용 중" : FACE_KINDS.has(s.kind) ? (faceOf(state.v) ? "기본 얼굴 사용 중" : "기본 얼굴을 넣으면 얼굴 사진으로") : "제품·손 클로즈업 — 일러스트 시안"; };
     syncPhoto();
     fileIn.addEventListener("change", () => {
       const f = fileIn.files && fileIn.files[0]; if (!f) return;
@@ -717,6 +838,11 @@ function renderScenes() {
     el.addEventListener("click", () => select(idx));
     box.appendChild(el);
   });
+  const add = document.createElement("div"); add.className = "addrow";
+  add.innerHTML = `<b>장면 추가</b><select aria-label="추가할 장면 종류">${Object.entries(SCENE_TEMPLATES).map(([k, T]) => `<option value="${k}">${T.label}</option>`).join("")}</select><button type="button" class="btn small" data-add>선택한 장면(${state.i + 1}번) 뒤에 추가</button><button type="button" class="btn small" data-reset ${EDITED.has(state.v) ? "" : "hidden"}>원래 순서로 되돌리기</button><small>제품마다 순서를 바꾸거나 장면을 더하세요. 바뀐 순서·문구는 이 브라우저에 저장돼요.</small>`;
+  add.querySelector("[data-add]").onclick = () => { state.i = addScene(state.v, state.i, add.querySelector("select").value); persist(); render(); };
+  add.querySelector("[data-reset]").onclick = () => { if (!confirm(`${state.v}안을 원래 장면 순서·문구로 되돌릴까요?`)) return; resetScenes(state.v); state.i = 0; persist(); render(); };
+  box.appendChild(add);
 }
 function select(idx, force) {
   if (state.i === idx && !force) return;
@@ -746,6 +872,17 @@ $("exportFrame").addEventListener("click", () => {
   show(sceneCanvas(state.v, state.i, { clean: true, safe: false }), `${state.v}안 ${state.i + 1}번 장면 (${s.t}) · 1080×1920`, "frame");
 });
 $("exportBoard").addEventListener("click", () => show(boardCanvas(state.v), `${state.v}안 스토리보드 · ${VERSIONS[state.v].name}`, "board"));
+$("phoneView").addEventListener("click", () => openPhone(state.v, state.i));
+function setFace(src, store) {
+  return new Promise(res => { const img = new Image(); img.onload = () => {
+    PHOTOS.face = img; syncFace(); render();
+    if (store) try { const c = document.createElement("canvas"), r = Math.min(1, 1080 / img.naturalWidth); c.width = img.naturalWidth * r; c.height = img.naturalHeight * r; c.getContext("2d").drawImage(img, 0, 0, c.width, c.height); localStorage.setItem("bs-face", c.toDataURL("image/jpeg", 0.85)); } catch (e) {}
+    res(true); }; img.onerror = () => res(false); img.src = src; });
+}
+function syncFace() { $("faceClear").hidden = !PHOTOS.face; $("faceNote").textContent = PHOTOS.face ? "기본 얼굴 사용 중 — 사진을 따로 넣지 않은 얼굴 장면에 들어가요" : "얼굴 장면은 이 사진이 기본 배경이 돼요"; }
+$("faceIn").addEventListener("change", async () => { const f = $("faceIn").files && $("faceIn").files[0]; if (!f) return; const ok = await setFace(URL.createObjectURL(f), true); if (!ok) $("faceNote").textContent = "이 파일은 열 수 없어요. JPG나 PNG로 다시 넣어주세요."; $("faceIn").value = ""; });
+$("faceClear").addEventListener("click", () => { delete PHOTOS.face; try { localStorage.removeItem("bs-face"); } catch (e) {} syncFace(); render(); });
+try { const f = localStorage.getItem("bs-face"); if (f) setFace(f, false); } catch (e) {}
 
 /* ---------- 제품 유형별 대본 메이커 ---------- */
 // 길이별 장면 칸: [15초, 25초, 50초] 초 단위, 0이면 그 길이에서는 뺀다. 각 유형은 이 11칸 순서대로 장면을 채운다
@@ -1250,7 +1387,7 @@ $("planCopy").addEventListener("click", async () => {
 });
 
 try { const ls = JSON.parse(localStorage.getItem("bs-len") || "null"); if (ls) for (const v in ls) if (VERSIONS[v] && LEN_OPTS.includes(ls[v])) setLength(v, ls[v]); } catch (e) {}
-window.BS = { VERSIONS, sceneCanvas, boardCanvas, CATS, buildVersion, MAKER, setLength };
+window.BS = { VERSIONS, sceneCanvas, boardCanvas, CATS, buildVersion, MAKER, setLength, PHOTOS, addScene, moveScene, removeScene };
 render();
 (document.fonts ? Promise.all([...vprodLoads, 
   document.fonts.load("92px 'Black Han Sans'"), document.fonts.load("500 30px 'IBM Plex Mono'"),

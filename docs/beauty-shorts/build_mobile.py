@@ -115,9 +115,17 @@ def main():
         for mid, f, phase, hair, look in MODELS
     ], ensure_ascii=False)
     scenes = json.dumps({k: by_file[v] for k, v in SCENE_PHOTOS.items()})
+    # 버전별 기본 얼굴: 그 버전 장면 사진 중 가장 많이 쓴 모델, 없으면 전체에서 가장 많이 쓴 모델
+    from collections import Counter
+    allc = Counter(SCENE_PHOTOS.values())
+    faces = {"_": by_file[allc.most_common(1)[0][0]]}
+    for v in sorted({k.split("-")[0] for k in SCENE_PHOTOS}):
+        c = Counter(f for k, f in SCENE_PHOTOS.items() if k.split("-")[0] == v)
+        faces[v] = by_file[c.most_common(1)[0][0]]
+    faces = json.dumps(faces)
 
     src = (HERE / "mobile.src.html").read_text(encoding="utf-8")
-    out = src.replace("/*@DATA@*/", data).replace("/*@MODELS@*/", models).replace("/*@SCENES@*/", scenes).replace("/*@DRAW@*/", draw)
+    out = src.replace("/*@DATA@*/", data).replace("/*@MODELS@*/", models).replace("/*@SCENES@*/", scenes).replace("/*@DRAW@*/", draw).replace("/*@FACES@*/", faces)
     (HERE / "mobile.html").write_text(out, encoding="utf-8")
     print(f"mobile.html: {len(out) / 1e6:.1f} MB")
 

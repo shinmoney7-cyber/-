@@ -45,7 +45,7 @@ button:focus-visible, textarea:focus-visible { outline: 2px solid var(--accent);
 .track { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
 .track::-webkit-scrollbar { display: none; }
 .slide { flex: 0 0 100%; scroll-snap-align: center; padding-inline: 16px; padding-block: 14px 8px; display: grid; gap: 12px; min-width: 0; }
-.frame { justify-self: center; width: min(100%, calc(58vh * 9 / 16)); aspect-ratio: 9 / 16; max-width: 100%; background: #000; border-radius: 18px; overflow: hidden; box-shadow: 0 8px 26px rgba(40, 10, 25, .18); }
+.frame { justify-self: center; width: min(100%, calc(66dvh * 9 / 16)); aspect-ratio: 9 / 16; max-width: 100%; background: #000; border-radius: 18px; overflow: hidden; box-shadow: 0 8px 26px rgba(40, 10, 25, .18); }
 .frame canvas { display: block; width: 100%; height: 100%; }
 .meta { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
 .stage { font-size: 12px; font-weight: 700; padding: 2px 9px; border-radius: 999px; color: #fff; }
@@ -101,6 +101,12 @@ button:focus-visible, textarea:focus-visible { outline: 2px solid var(--accent);
 .mtags span { font-size: 11px; border-radius: 999px; padding: 1px 7px; background: var(--bg); border: 1px solid var(--line); color: var(--muted); }
 .mtags span.pre { color: #fff; background: #5a7d8c; border-color: #5a7d8c; }
 .mtags span.post { color: #fff; background: var(--accent); border-color: var(--accent); }
+.swaps { display: flex; flex-wrap: wrap; gap: 6px; }
+.tools, .addrow { display: flex; flex-wrap: wrap; gap: 6px; padding-top: 4px; border-top: 1px dashed var(--line); }
+.tools button, .addrow button, .addrow select { border: 1px solid var(--line); background: var(--bg); color: var(--fg); border-radius: 8px; padding: 6px 9px; font: 500 13px var(--body); cursor: pointer; }
+.tools button[data-op="del"] { color: #b3261e; }
+.addrow [data-add] { border-color: var(--accent); color: var(--accent); }
+.edit { border-radius: 6px; outline: none; } .edit:focus { background: var(--bg); box-shadow: 0 0 0 2px var(--accent); }
 .swap { justify-self: start; border: 1px solid var(--line); background: var(--panel); color: var(--fg); border-radius: 999px; padding: 6px 12px; font: 500 13px var(--body); cursor: pointer; }
 .illu { border: 1px dashed var(--line); background: transparent; color: var(--muted); border-radius: 14px; padding: 12px; font: 500 13px var(--body); cursor: pointer; }
 .addrow { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
@@ -198,6 +204,7 @@ button:focus-visible, textarea:focus-visible { outline: 2px solid var(--accent);
 /*@DATA@*/
 const MODELS = /*@MODELS@*/;
 const SCENE_DEFAULT = /*@SCENES@*/;
+const FACE_DEFAULT = /*@FACES@*/; // 버전 → 기본 얼굴 모델 id ("_" = 전체 기본)
 /*@DRAW@*/
 
 /* ---------- mobile UI ---------- */
@@ -208,6 +215,7 @@ const PROD_SET = { name: "수분 세럼 ABC", url: "" };
 const VOICE_SET = { ref: "", speed: 1.0, emotion: "", vol: 1.0 };
 const choice = { ...SCENE_DEFAULT }; // "A-0" -> model photo id, null = 일러스트
 const MODEL_IMG = {};
+const faceSet = {}; // 버전 → 고른 기본 얼굴 id (null = 기본 얼굴 없이 일러스트)
 try {
   const saved = JSON.parse(localStorage.getItem("bs-mobile") || "null");
   if (saved && saved.subs) for (const k in saved.subs) saved.subs[k].forEach((s, j) => { if (VERSIONS[k] && VERSIONS[k].scenes[j]) VERSIONS[k].scenes[j].sub = s; });
@@ -216,13 +224,17 @@ try {
   if (saved && saved.bgm) Object.assign(BGM_SET, saved.bgm);
   if (saved && saved.voice) Object.assign(VOICE_SET, saved.voice);
   if (saved && saved.product) Object.assign(PROD_SET, saved.product);
+  if (saved && saved.face) Object.assign(faceSet, saved.face);
   // keep only scenes the user picked themselves; untouched ones follow the current default model
   if (saved && saved.choice && saved.defs) for (const k in saved.choice) if ((saved.choice[k] === null || typeof saved.choice[k] === "string") && saved.choice[k] !== (saved.defs[k] ?? null)) choice[k] = saved.choice[k];
 } catch (e) {}
 function save() {
-  try { const subs = {}; for (const k in VERSIONS) subs[k] = (VERSIONS[k]._all || VERSIONS[k].scenes).map(s => s.sub); localStorage.setItem("bs-mobile", JSON.stringify({ v: ui.v, subs, choice, defs: SCENE_DEFAULT, style: SUB_STYLE, bgm: BGM_SET, voice: VOICE_SET, product: PROD_SET })); } catch (e) {}
+  try { const subs = {}; for (const k in VERSIONS) subs[k] = (VERSIONS[k]._all || VERSIONS[k].scenes).map(s => s.sub); localStorage.setItem("bs-mobile", JSON.stringify({ v: ui.v, subs, choice, defs: SCENE_DEFAULT, style: SUB_STYLE, bgm: BGM_SET, voice: VOICE_SET, product: PROD_SET, face: faceSet })); } catch (e) {}
+  saveEdits();
 }
-function applyChoice(key) { const id = choice[key]; if (id && MODEL_IMG[id]) PHOTOS[key] = MODEL_IMG[id]; else delete PHOTOS[key]; }
+function applyChoice(key) { const id = choice[key]; if (id && MODEL_IMG[id]) PHOTOS[key] = MODEL_IMG[id]; else if (id === null) PHOTOS[key] = false; else delete PHOTOS[key]; }
+const faceId = v => v in faceSet ? faceSet[v] : (FACE_DEFAULT[v] || FACE_DEFAULT._ || null);
+function applyFaces() { for (const v in VERSIONS) { const id = faceId(v); if (id && MODEL_IMG[id]) PHOTOS["face-" + v] = MODEL_IMG[id]; else PHOTOS["face-" + v] = null; } }
 const modelOf = key => MODELS.find(m => m.id === choice[key]);
 const canvases = [];
 function paint(idx) {
@@ -249,8 +261,8 @@ function renderSlides() {
     const key = sceneKey(ui.v, idx), m = modelOf(key);
     el.innerHTML = `
       <div class="frame"><canvas width="540" height="960"></canvas></div>
-      <div class="meta"><span class="stage" style="background:${STAGE_COLOR[s.stage]}">${s.stage}</span><span class="when">${idx + 1}/${VERSIONS[ui.v].scenes.length} · ${s.t}</span><span class="tag">${m ? "모델 · 메이크업 " + m.phase : "일러스트 시안"}</span></div>
-      <button class="swap" type="button">모델 사진 바꾸기</button>
+      <div class="meta"><span class="stage" style="background:${STAGE_COLOR[s.stage]}">${s.stage}</span><span class="when">${idx + 1}/${VERSIONS[ui.v].scenes.length} · ${s.t}</span><span class="tag">${m ? "모델 · 메이크업 " + m.phase : scenePhoto(ui.v, idx) ? "기본 얼굴" : "일러스트 시안"}</span></div>
+      <div class="swaps"><button class="swap" type="button">이 장면 사진 바꾸기</button><button class="swap" type="button" data-face>기본 얼굴 바꾸기</button><button class="swap" type="button" data-phone>폰 화면으로 보기</button></div>
       <div class="card">
         <div class="row"><span>자막</span><div><textarea rows="2" id="sub-${ui.v}-${idx}" aria-label="자막"></textarea></div></div>
         <div class="flag" hidden></div>
@@ -259,15 +271,30 @@ function renderSlides() {
         <div class="row"><span>화면</span><span></span></div>
         <div class="row"><span>촬영</span><span></span></div>
         <div class="row"><span>효과</span><span></span></div>
+        <div class="tools" role="group" aria-label="${idx + 1}번 장면 편집"><button type="button" data-op="up">◀ 앞으로</button><button type="button" data-op="down">뒤로 ▶</button><button type="button" data-op="minus">−1초</button><button type="button" data-op="plus">+1초</button><button type="button" data-op="dup">복제</button><button type="button" data-op="del">삭제</button></div>
+        <div class="addrow"><select aria-label="추가할 장면 종류">${Object.entries(SCENE_TEMPLATES).map(([k, T]) => `<option value="${k}">${T.label}</option>`).join("")}</select><button type="button" data-add>이 장면 뒤에 추가</button>${EDITED.has(ui.v) ? '<button type="button" data-reset>원래 순서로</button>' : ""}</div>
       </div>`;
     const spans = el.querySelectorAll(".row > span:nth-child(2)");
-    spans[0].textContent = s.say; spans[1].textContent = s.emo || "—"; spans[2].textContent = s.shot; spans[3].textContent = s.cam; spans[4].textContent = s.fx;
+    [["say", s.say], ["emo", s.emo || ""], ["shot", s.shot], ["cam", s._cam0 ?? s.cam], ["fx", s.fx]].forEach(([f, val], k) => {
+      const sp = spans[k]; sp.textContent = val; sp.contentEditable = "true"; sp.spellcheck = false; sp.className = "edit"; sp.setAttribute("role", "textbox"); sp.setAttribute("aria-label", ["대사", "표정", "화면", "촬영", "효과"][k]);
+      sp.addEventListener("input", () => { setSceneText(ui.v, idx, f, sp.textContent.trim()); if (f === "cam") s.cam = s._cam0; });
+    });
+    const after = ni => { save(); renderSlides(); const tr = $("track"); tr.scrollLeft = tr.clientWidth * ni; ui.i = ni; [...$("dots").children].forEach((d, k) => d.classList.toggle("on", k === ni)); renderLen(); };
+    el.querySelectorAll(".tools button").forEach(b => b.addEventListener("click", () => {
+      const op = b.dataset.op, v = ui.v; stopPlay();
+      if (op === "del" && !confirm(`${idx + 1}번 장면을 지울까요?`)) return;
+      after(op === "up" ? moveScene(v, idx, -1) : op === "down" ? moveScene(v, idx, 1) : op === "minus" ? sceneSec(v, idx, -1) : op === "plus" ? sceneSec(v, idx, 1) : op === "dup" ? dupScene(v, idx) : removeScene(v, idx));
+    }));
+    el.querySelector("[data-add]").addEventListener("click", () => { stopPlay(); after(addScene(ui.v, idx, el.querySelector(".addrow select").value)); });
+    const rs = el.querySelector("[data-reset]"); if (rs) rs.addEventListener("click", () => { if (!confirm(`${ui.v}안을 원래 장면 순서·문구로 되돌릴까요?`)) return; resetScenes(ui.v); for (const k in choice) applyChoice(k); after(0); });
+    el.querySelector("[data-face]").addEventListener("click", () => openPicker(idx, true));
+    el.querySelector("[data-phone]").addEventListener("click", () => { stopPlay(); openPhone(ui.v, idx); });
     const ta = el.querySelector("textarea"), flag = el.querySelector(".flag");
     ta.value = s.sub;
     const check = () => { const hits = risky(ta.value); flag.hidden = !hits.length; flag.textContent = hits.length ? `검수 필요: "${hits.join('", "')}"` : ""; };
     check();
     ta.addEventListener("input", () => { s.sub = ta.value; check(); save(); paint(idx); });
-    el.querySelector(".swap").addEventListener("click", () => openPicker(idx));
+    el.querySelector(".swap").addEventListener("click", () => openPicker(idx, false));
     canvases.push(el.querySelector("canvas"));
     track.appendChild(el);
   });
@@ -604,21 +631,27 @@ async function removeUserPhoto(m) {
   save(); $("docSheet").hidden = true; renderModels(); renderSlides();
 }
 let pick = { idx: 0, cat: "전체" };
-function openPicker(idx) { pick = { idx, cat: "전체" }; renderPicker(); $("pickSheet").hidden = false; $("pickSheet").querySelector(".panel").scrollTop = 0; }
+function openPicker(idx, face) { pick = { idx, cat: "전체", face: !!face }; renderPicker(); $("pickSheet").hidden = false; $("pickSheet").querySelector(".panel").scrollTop = 0; }
 function renderPicker() {
   const key = sceneKey(ui.v, pick.idx), s = VERSIONS[ui.v].scenes[pick.idx];
-  $("pickTitle").textContent = `${ui.v}안 ${pick.idx + 1}번 장면 사진`;
-  $("pickNote").textContent = s.shot;
+  $("pickTitle").textContent = pick.face ? `${ui.v}안 기본 얼굴` : `${ui.v}안 ${pick.idx + 1}번 장면 사진`;
+  $("pickNote").textContent = pick.face ? "사진을 따로 고르지 않은 얼굴 장면(리액션·결과·바르기·링크)에 이 얼굴이 들어가요." : s.shot;
+  $("pickIllu").textContent = pick.face ? "기본 얼굴 없이 일러스트로" : "사진 빼고 일러스트로";
   chipRow($("pchips"), pick.cat, c => { pick.cat = c; renderPicker(); });
   const g = $("pgrid"); g.innerHTML = "";
-  for (const m of MODELS.filter(x => inCat(x, pick.cat))) g.appendChild(modelCard(m, choice[key] === m.id, () => setChoice(key, m.id)));
+  for (const m of MODELS.filter(x => inCat(x, pick.cat))) g.appendChild(modelCard(m, pick.face ? faceId(ui.v) === m.id : choice[key] === m.id, () => pick.face ? setFace(ui.v, m.id) : setChoice(key, m.id)));
 }
 function setChoice(key, id) {
   choice[key] = id; applyChoice(key); save(); $("pickSheet").hidden = true;
   const keepI = ui.i; renderSlides(); const t = $("track"); t.scrollLeft = t.clientWidth * keepI; ui.i = keepI;
   [...$("dots").children].forEach((d, k) => d.classList.toggle("on", k === keepI));
 }
-$("pickIllu").addEventListener("click", () => setChoice(sceneKey(ui.v, pick.idx), null));
+$("pickIllu").addEventListener("click", () => pick.face ? setFace(ui.v, null) : setChoice(sceneKey(ui.v, pick.idx), null));
+function setFace(v, id) {
+  faceSet[v] = id; applyFaces(); save(); $("pickSheet").hidden = true;
+  const keepI = ui.i; renderSlides(); const t = $("track"); t.scrollLeft = t.clientWidth * keepI; ui.i = keepI;
+  [...$("dots").children].forEach((d, k) => d.classList.toggle("on", k === keepI));
+}
 $("pickClose").addEventListener("click", () => { $("pickSheet").hidden = true; });
 $("pickSheet").addEventListener("click", e => { if (e.target === $("pickSheet")) $("pickSheet").hidden = true; });
 
@@ -684,5 +717,5 @@ const fontLoads = document.fonts ? Promise.all([
 ]).catch(() => {}) : Promise.resolve();
 const userLoads = store.all().then(async recs => { for (const m of recs || []) { if (m.kind === "product") { const u = URL.createObjectURL(m.blob), im = await loadImg(u); if (im) { prodSrc = u; PRODUCT.img = im; } continue; } if (m.kind === "audio") { const u = URL.createObjectURL(m.blob); if (m.id === "audio-bgm") AUDIO.bgmFile = u; else AUDIO.voice[m.id.replace("audio-voice-", "")] = u; continue; } const img = await loadImg(m.src); if (img) { MODELS.push(m); MODEL_IMG[m.id] = img; } } });
 PRODUCT.name = PROD_SET.name || "제품"; PRODUCT.url = PROD_SET.url; $("prodName").textContent = PRODUCT.name;
-Promise.all([fontLoads, userLoads, ...photoLoads, ...vprodLoads]).then(() => { for (const k in choice) if (choice[k] && !MODEL_IMG[choice[k]]) choice[k] = SCENE_DEFAULT[k] || null; for (const k in choice) applyChoice(k); renderSlides(); VERSIONS[ui.v].scenes.forEach((_, idx) => paint(idx)); window.BSM = { ready: true, VERSIONS, sceneCanvas, boardCanvas }; });
+Promise.all([fontLoads, userLoads, ...photoLoads, ...vprodLoads]).then(() => { for (const k in choice) if (choice[k] && !MODEL_IMG[choice[k]]) choice[k] = SCENE_DEFAULT[k] || null; for (const k in choice) applyChoice(k); applyFaces(); renderSlides(); VERSIONS[ui.v].scenes.forEach((_, idx) => paint(idx)); window.BSM = { ready: true, VERSIONS, sceneCanvas, boardCanvas }; });
 </script>
