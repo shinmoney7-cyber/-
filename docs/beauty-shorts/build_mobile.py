@@ -84,10 +84,16 @@ SCENE_PHOTOS = {
     "L-5": "ref_add_darkhair_bluknit_tint_apply.webp",
     "L-8": "ref_add_darkhair_bluknit_smile.webp",
     "L-9": "ref_add_darkhair_bluknit_smile.webp",
-    "I-0": "ref_add_bangs_liner_bare.webp",
+    "I-0": "ref_add_bangs_liner_makeup.webp",
     "I-1": "ref_add_bangs_liner_bare.webp",
-    "I-5": "ref_add_bangs_liner_makeup.webp",
-    "I-6": "ref_add_bangs_liner_makeup.webp",
+    "I-6": "ref_add_bangs_liner_bare.webp",
+    "I-11": "ref_add_bangs_liner_makeup.webp",
+    "I-12": "ref_add_bangs_liner_makeup.webp",
+    "I-13": "ref_add_bangs_liner_makeup.webp",
+    "I-14": "ref_add_bangs_liner_makeup.webp",
+    "I-15": "ref_add_bangs_liner_makeup.webp",
+    "I-17": "ref_add_bangs_liner_makeup.webp",
+    "I-18": "ref_add_bangs_liner_makeup.webp",
 }
 
 
