@@ -119,3 +119,15 @@ AI로 만든 연출 장면이다. 발색·묻어남은 이 영상으로 단정�
 | 파일 | 내용 |
 |---|---|
 | `extra/darkhair_wedding_smile.webp` (뷰티 모델 사진으로도 등록: `reference/ref_add_darkhair_wedding_smile.webp`) | 흑갈색 머리 모델 · 웨딩 분위기(흰 장미·핑크 꽃벽, 면사포, 흰 새틴 드레스, 따뜻한 아이보리 빛) · 웃는 얼굴. GPT Image 2 Edit(낮음 품질, 768×1344, 41크레딧). 같은 연출로 평상복 버전은 크레딧 충전 후 제작 예정 |
+
+## 추가 모델 사진 (2026-12-14, 사용자 제공)
+
+| 파일 | 메이크업 | 내용 |
+|---|---|---|
+| `reference/ref_add_pink_blouse_smile.webp` | 전 | 적갈색 긴 반묶음 머리 · 핑크 블라우스 · 내추럴 미소 |
+| `reference/ref_add_closeup_chin_bare.webp` | 전 | 흑발 · 턱 괴고 얼굴 클로즈업 · 생얼 — 아래와 전후 짝 |
+| `reference/ref_add_closeup_chin_makeup.webp` | 후 | 같은 구도 · 메이크업 |
+| `reference/ref_add_bangs_liner_bare.webp` | 전 | 흑발 앞머리 · 아이라이너 펜슬을 든 클로즈업 · 생얼 — 아래와 전후 짝 |
+| `reference/ref_add_bangs_liner_makeup.webp` | 후 | 같은 구도 · 메이크업 (아이 메이크업 대본에 맞음) |
+
+함께 받은 사진 중 빈 흰 이미지 1장과, 쇼핑몰 광고 배너를 캡처한 사진 1장(실제 광고 모델·문구·사이트 아이콘 포함 — 초상권·저작권 문제)은 넣지 않았다.

@@ -24,6 +24,11 @@ MODELS = [
     # 2026-11 추가 사진 (사용자 제공) — 고정 뷰티 모델과 얼굴·머리색이 달라 장면 기본값에는 쓰지 않는다
     ("add_darkhair_bluknit_bare", "ref_add_darkhair_bluknit_bare.webp", "전", "묶은 머리", "흑갈색 머리 · 하늘색 니트 · 생얼 (아래 메이크업 사진과 전후 짝)"),
     ("add_darkhair_bluknit_smile", "ref_add_darkhair_bluknit_smile.webp", "후", "묶은 머리", "흑갈색 머리 · 하늘색 니트 · 활짝 웃음"),
+    ("add_pink_blouse_smile", "ref_add_pink_blouse_smile.webp", "전", "반묶음 머리", "적갈색 긴 머리 · 핑크 블라우스 · 내추럴 미소"),
+    ("add_closeup_chin_bare", "ref_add_closeup_chin_bare.webp", "전", "묶은 머리", "흑발 · 턱 괴고 클로즈업 · 생얼 (아래 메이크업과 전후 짝)"),
+    ("add_closeup_chin_makeup", "ref_add_closeup_chin_makeup.webp", "후", "묶은 머리", "흑발 · 턱 괴고 클로즈업 · 메이크업"),
+    ("add_bangs_liner_bare", "ref_add_bangs_liner_bare.webp", "전", "앞머리", "흑발 앞머리 · 아이라이너 펜슬 들고 · 생얼 (아래 메이크업과 전후 짝)"),
+    ("add_bangs_liner_makeup", "ref_add_bangs_liner_makeup.webp", "후", "앞머리", "흑발 앞머리 · 아이라이너 펜슬 들고 · 메이크업"),
     ("add_darkhair_wedding_smile", "ref_add_darkhair_wedding_smile.webp", "후", "풀어 내린 머리", "흑갈색 머리 · 웨딩 분위기(꽃벽·면사포) · 웃음"),
     ("add_darkhair_bluknit_tint_apply", "ref_add_darkhair_bluknit_tint_apply.webp", "후", "묶은 머리", "3CE 틴트를 입술에 바르는 장면 (L안 사용 장면)"),
     ("add_bubblegum", "ref_add_bubblegum.webp", "후", "풀어 내린 머리", "브라운 머리 · 하늘색 니트 · 풍선껌(귀여움)"),
