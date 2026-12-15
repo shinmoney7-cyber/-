@@ -1,0 +1,6 @@
+{
+  "name": "shortform-shopping-scriptwriter",
+  "version": "0.1.0",
+  "description": "상품 정보나 레퍼런스 영상 내용을 입력받아 유튜브 쇼츠(썰쇼핑형), 인스타그램 릴스(인스타 쇼핑형), 인스타그램 캐러셀(카드뉴스형) 대본 및 카피를 자동 생성하는 숏폼 커머스 스킬",
+  "keywords": ["shorts", "reels", "carousel", "shopping", "script", "copywriting", "korean"]
+}
