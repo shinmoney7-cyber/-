@@ -1,0 +1,29 @@
+{
+  "extraKnownMarketplaces": {
+    "ecc": {
+      "source": {
+        "source": "github",
+        "repo": "affaan-m/ECC"
+      },
+      "autoUpdate": true
+    }
+  },
+  "enabledPlugins": {
+    "ecc@ecc": true
+  },
+  "hooks": {
+    "SessionStart": [
+      {
+        "matcher": "startup|resume|clear|compact",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash \"$CLAUDE_PROJECT_DIR/.claude/hooks/session-start-handoff.sh\"",
+            "timeout": 10,
+            "statusMessage": "brief.md 인수인계 문서 불러오는 중..."
+          }
+        ]
+      }
+    ]
+  }
+}
