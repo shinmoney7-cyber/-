@@ -1,4 +1,16 @@
 {
+  "extraKnownMarketplaces": {
+    "ecc": {
+      "source": {
+        "source": "github",
+        "repo": "affaan-m/ECC"
+      },
+      "autoUpdate": true
+    }
+  },
+  "enabledPlugins": {
+    "ecc@ecc": true
+  },
   "permissions": {
     "allow": [
       "mcp__github__pull_request_read",
@@ -13,6 +25,21 @@
       "mcp__higgs__show_generation_by_ids",
       "mcp__Buffer__get_account",
       "mcp__Buffer__list_channels"
+    ]
+  },
+  "hooks": {
+    "SessionStart": [
+      {
+        "matcher": "startup|resume|clear|compact",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash \"$CLAUDE_PROJECT_DIR/.claude/hooks/session-start-handoff.sh\"",
+            "timeout": 10,
+            "statusMessage": "brief.md 인수인계 문서 불러오는 중..."
+          }
+        ]
+      }
     ]
   }
 }

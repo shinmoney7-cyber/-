@@ -12,3 +12,6 @@ test-results/
 scripts/.env
 output/
 scripts/orders_data/
+
+# auto-handoff (세션 간 인수인계 문서, CLAUDE.md 참고)
+brief.md
